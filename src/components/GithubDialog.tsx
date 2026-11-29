@@ -103,19 +103,20 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
                 className="h-10 rounded-[10px] font-mono text-[13px]"
               />
             </div>
-            <p className="text-[12.5px] leading-relaxed text-ink-3">
-              用 classic token 勾选{" "}
-              <code className="rounded bg-code px-1 py-0.5 font-mono text-[11.5px] text-ink-2">public_repo</code>{" "}
-              就够（fine-grained token 只要允许 star 公开仓库也行）。去{" "}
-              <a
-                href={NEW_TOKEN_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-ink underline decoration-border underline-offset-2 transition-colors hover:decoration-ink-3"
-              >
-                生成 token
+            <Button variant="outline" size="sm" className="gap-1.5" asChild>
+              <a href={NEW_TOKEN_URL} target="_blank" rel="noreferrer">
+                <GithubMark className="size-3.5" />
+                在 GitHub 生成 token
               </a>
-              ，复制后粘到这里；token 只存在这台机器的浏览器里。
+            </Button>
+            <p className="text-[12.5px] leading-relaxed text-ink-3">
+              classic token 勾选{" "}
+              <code className="rounded bg-code px-1 py-0.5 font-mono text-[11.5px] text-ink-2">public_repo</code>{" "}
+              就够，fine-grained token 只要允许 star 公开仓库也行。粘一次就存在这台机器的浏览器里，之后不用再输。
+            </p>
+            <p className="text-[11.5px] leading-relaxed text-ink-3 opacity-80">
+              为什么不能像别的网站那样点一下授权：GitHub 换 token 的接口没有给浏览器 CORS 头，
+              纯静态页面没法直接换到 token，只能借一次粘贴。
             </p>
             {shown && (
               <p className="rounded-[10px] border border-[#c0392b]/30 bg-[#c0392b]/5 px-3 py-2 text-[12.5px] text-[#c0392b] dark:border-[#f08b7d]/30 dark:bg-[#f08b7d]/10 dark:text-[#f08b7d]">
