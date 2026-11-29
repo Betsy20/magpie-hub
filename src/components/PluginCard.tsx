@@ -144,15 +144,15 @@ function PluginCardBase({
             </Tooltip>
           </div>
 
-          <CardDescription className="line-clamp-3 min-h-[3.9rem] text-[0.8rem] leading-relaxed">
+          <CardDescription className="line-clamp-3 h-[3.9rem] text-[0.8rem] leading-relaxed">
             {plugin.summary || plugin.description || "作者还没写简介。"}
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex flex-wrap gap-1.5 px-4 pb-4 sm:px-5">
+        <CardContent className="flex min-h-[3.4rem] flex-wrap content-start gap-1.5 px-4 pb-4 sm:px-5">
           {plugin.paused && (
             <Badge variant="outline" className="text-ink-3">
-              已停维护
+              维护
             </Badge>
           )}
           {plugin.version && (
