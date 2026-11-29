@@ -5,8 +5,6 @@ import {
   ArrowUpRight,
   ChevronDown,
   Download,
-  Loader2,
-  RefreshCw,
   SearchX,
   Settings2,
   SlidersHorizontal
@@ -50,6 +48,7 @@ const config = siteConfig as {
   exclude: string[];
   liveOnLoad: boolean;
   gateSeconds: number;
+  repoUrl?: string;
 };
 
 const defaultSources: SourceConfig[] = (config.sources ?? [])
@@ -160,7 +159,6 @@ export default function App() {
   const [magpie, setMagpie] = useState<{ owner: string; avatar: string | null } | null>(null);
   const [liveAt, setLiveAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [syncing, setSyncing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrolledDown, setScrolledDown] = useState(false);
@@ -275,8 +273,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       if (!silent) toast.error("至少要留一个 GitHub 作者才能同步");
       return false;
     }
-    setSyncing(true);
-const results = await Promise.allSettled(githubSources.map((source) => fetchLive(source.owner)));
+    const results = await Promise.allSettled(githubSources.map((source) => fetchLive(source.owner)));
     const fulfilled = results.flatMap((result, index) =>
       result.status === "fulfilled" ? [{ owner: githubSources[index].owner, repos: result.value }] : []
     );
@@ -290,7 +287,6 @@ const results = await Promise.allSettled(githubSources.map((source) => fetchLive
 
     setPlugins((previous) => fulfilled.reduce((acc, item) => applyLive(item.owner, item.repos, acc), previous));
     setLiveAt(new Date().toISOString());
-    setSyncing(false);
     const done = fulfilled.length;
 
     if (!silent) {
@@ -389,7 +385,7 @@ const results = await Promise.allSettled(githubSources.map((source) => fetchLive
         readJson<boolean>(storageKeys.live, Boolean(config.liveOnLoad))
       ) {
         const ok = await sync(next, true);
-        if (!ok && !kept.length) toast.error("读取插件列表失败，点右上角「同步」重试");
+        if (!ok && !kept.length) toast.error("读取插件列表失败，刷新页面重试");
       }
     })();
   }, []);
@@ -722,7 +718,7 @@ writeGithubToken("");
                 来源
               </a>
               <a
-                href={`https://github.com/${primaryOwner}`}
+                href={config.repoUrl ?? `https://github.com/${primaryOwner}`}
                 target="_blank"
                 rel="noreferrer"
                 className="transition-colors hover:text-ink"
@@ -751,10 +747,6 @@ writeGithubToken("");
                   {ghViewer ? `@${ghViewer.login} · 收藏即 star` : "连接 GitHub，收藏即 star"}
                 </TooltipContent>
               </Tooltip>
-              <Button variant="ghost" size="sm" onClick={() => sync()} disabled={syncing} className="gap-1.5 px-2">
-                {syncing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
-                <span className="hidden text-[13px] min-[560px]:inline">同步</span>
-              </Button>
               <ThemeToggle />
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -988,7 +980,7 @@ writeGithubToken("");
                 </span>
                 <p className="mt-4 text-[15px] font-medium">{hasFilters ? "没有匹配的插件" : "这里还没有插件"}</p>
                 <p className="mt-1 max-w-sm text-[13.5px] text-ink-3">
-                  {hasFilters ? "换个关键词，或切回「全部」。" : "先跑 npm run data 生成快照，或点右上角「同步」。"}
+                  {hasFilters ? "换个关键词，或切回「全部」。" : "先跑 npm run data 生成快照。"}
                 </p>
                 {hasFilters && (
                   <Button
@@ -1105,7 +1097,7 @@ writeGithubToken("");
                 {
                   label: "GitHub 收藏",
                   value: ghViewer ? `@${ghViewer.login}` : "未连接",
-                  note: ghViewer ? `${ghStars.size} 个已 star` : "点右上角连接"
+                  note: ghViewer ? `${ghStars.size} 个已 star` : "点右上角连接 GitHub"
                 }
               ].map((cell) => (
                 <div
