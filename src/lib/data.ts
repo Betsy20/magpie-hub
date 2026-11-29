@@ -42,17 +42,21 @@ export interface Snapshot {
   plugins: Plugin[];
 }
 
-export async function loadSnapshot(): Promise<Snapshot | null> {
+async function readDataFile<T>(name: string): Promise<T | null> {
   try {
-    const res = await fetch(new URL("data/plugins.json", document.baseURI), {
+    const res = await fetch(new URL(`data/${name}`, document.baseURI), {
       cache: "no-cache",
       signal: AbortSignal.timeout(8000)
     });
     if (!res.ok) return null;
-    return (await res.json()) as Snapshot;
+    return (await res.json()) as T;
   } catch {
     return null;
   }
+}
+
+export function loadSnapshot(): Promise<Snapshot | null> {
+  return readDataFile<Snapshot>("plugins.json");
 }
 
 export interface Versions {
@@ -62,17 +66,8 @@ export interface Versions {
 }
 
 export async function loadVersions(): Promise<Versions | null> {
-  try {
-    const res = await fetch(new URL("data/versions.json", document.baseURI), {
-      cache: "no-cache",
-      signal: AbortSignal.timeout(8000)
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as Versions;
-    return typeof data?.latest === "string" && data.latest ? data : null;
-  } catch {
-    return null;
-  }
+  const data = await readDataFile<Versions>("versions.json");
+  return typeof data?.latest === "string" && data.latest ? data : null;
 }
 
 export interface LiveRepo {

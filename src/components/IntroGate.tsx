@@ -4,13 +4,11 @@ import { AppWindow, ArrowRight, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { copyWithToast } from "@/lib/clipboard";
-import { installOrCopy } from "@/lib/install";
 import type { Plugin } from "@/lib/data";
 import { storageKeys } from "@/lib/storage";
 import { AuthorAvatar } from "@/components/AuthorAvatar";
 
 const SEEN_TTL = 12 * 60 * 60 * 1000;
-const LOGO = () => new URL("owner.png", document.baseURI).href;
 
 function fresh(value: string | null) {
   const at = Number(value ?? 0);
@@ -55,10 +53,9 @@ interface IntroGateProps {
   seconds: number;
   sample?: Plugin;
   canOpenInMagpie: boolean;
-  isMobile: boolean;
 }
 
-export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroGateProps) {
+export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) {
   const params = new URLSearchParams(location.search);
   const forced = params.get("gate") === "1";
   const skipped = params.get("gate") === "0";
