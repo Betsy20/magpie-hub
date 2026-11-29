@@ -437,35 +437,66 @@ const snapshot = {
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(path.join(OUT_DIR, "plugins.json"), `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 
-/* magpie 自己的版本：首屏下载按钮直接指向 release 资产，版本号不能靠 config.json 手写 —— 会腐烂。
-   这里在构建时问一次 releases/latest，写进 data/versions.json；抓不到就留空，前端回退 config.json。 */
-async function magpieLatestVersion() {
+/* magpie 自己的版本：首屏下载按钮指向 release 资产，版本号不能靠 config.json 手写 —— 会腐烂。
+   构建时问一次 releases 列表（3 MB，只在这里付这个代价），写进 data/versions.json 当兜底；
+   前端每次访问还会直接问一次 /releases/latest（32 KB）。
+   规则与 src/lib/releases.ts 保持一致：latest = 第一条正式版，stable = 发布满 24 小时的最近一版。 */
+const STABLE_AGE_MS = 24 * 60 * 60_000;
+
+async function magpieReleases() {
   try {
-    const res = await fetch("https://api.github.com/repos/yetone/magpie-releases/releases/latest", {
+    const res = await fetch("https://api.github.com/repos/yetone/magpie-releases/releases?per_page=100", {
       headers: { accept: "application/vnd.github+json", ...(GH_TOKEN ? { authorization: `Bearer ${GH_TOKEN}` } : {}) },
-      signal: AbortSignal.timeout(10_000)
+      signal: AbortSignal.timeout(15_000)
     });
     if (!res.ok) return null;
-    const data = await res.json();
-    const tag = typeof data?.tag_name === "string" ? data.tag_name.trim() : "";
-    return tag.replace(/^v/i, "") || null;
+    const list = await res.json();
+    const usable = (Array.isArray(list) ? list : [])
+      .filter((item) => item?.tag_name && !item.draft && !item.prerelease)
+      .map((item) => ({
+        version: String(item.tag_name).trim().replace(/^v/i, ""),
+        publishedAt: item.published_at ?? ""
+      }));
+    if (!usable.length) return null;
+    const now = Date.now();
+    const stable = usable.find((item) => {
+      const at = Date.parse(item.publishedAt);
+      return Number.isFinite(at) && now - at >= STABLE_AGE_MS;
+    });
+    return { latest: usable[0], stable: stable ?? null };
   } catch {
     return null;
   }
 }
 
-const latestVersion = await magpieLatestVersion();
-if (!latestVersion) console.warn("! 没读到 magpie 最新版本，前端会用 config.json 里的兜底值");
+const releases = await magpieReleases();
+if (!releases) console.warn("! 没读到 magpie 发行列表，前端会用 config.json 里的兜底值");
 const versions = {
-  ...(latestVersion ? { latest: latestVersion } : {}),
-  ...(typeof config.magpieStableVersion === "string" && config.magpieStableVersion
-    ? { stable: config.magpieStableVersion }
-    : {}),
+  ...(releases ? { latest: releases.latest.version, stable: releases.stable?.version ?? null } : {}),
   fetchedAt: new Date().toISOString()
 };
-await writeFile(path.join(OUT_DIR, "versions.json"), `${JSON.stringify(versions, null, 2)}\n`, "utf8");
+await writeFile(
+  path.join(OUT_DIR, "versions.json"),
+  `${JSON.stringify(
+    "latest" in versions
+      ? versions
+      : {
+          ...(typeof config.magpieVersion === "string" && config.magpieVersion
+            ? { latest: config.magpieVersion }
+            : {}),
+          ...(typeof config.magpieStableVersion === "string" && config.magpieStableVersion
+            ? { stable: config.magpieStableVersion }
+            : {}),
+          fetchedAt: versions.fetchedAt
+        },
+    null,
+    2
+  )}\n`,
+  "utf8"
+);
 
 console.log(
   `${summary.map((item) => `${item.provider}:${item.owner} ${item.pluginCount}/${item.repoCount}`).join(" · ")}` +
-    ` → ${all.length} 个插件 · magpie ${latestVersion ?? "(未知)"}`
+    ` → ${all.length} 个插件 · magpie ${releases?.latest.version ?? "(未知)"}` +
+    `${releases?.stable ? ` / 稳定 ${releases.stable.version}` : ""}`
 );

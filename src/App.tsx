@@ -36,6 +36,7 @@ import {
   type GithubViewer
 } from "@/lib/github";
 import { ownerKey } from "@/lib/keys";
+import { assetUrl, loadReleaseInfo, type ReleaseInfo } from "@/lib/releases";
 import { readJson, storageKeys, writeJson } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
@@ -155,6 +156,7 @@ export default function App() {
   const [authors, setAuthors] = useState<Author[]>([]);
   const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [versions, setVersions] = useState<Versions | null>(null);
+  const [releases, setReleases] = useState<ReleaseInfo | null>(null);
   const [magpie, setMagpie] = useState<{ owner: string; avatar: string | null } | null>(null);
   const [liveAt, setLiveAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -359,8 +361,11 @@ const results = await Promise.allSettled(githubSources.map((source) => fetchLive
       setSources(next);
 
       const snapshot = await loadSnapshot();
-      void loadVersions().then((data) => {
+      void loadVersions().then(async (data) => {
         if (data) setVersions(data);
+        // 每次访问都拿当下的最新版本（GitHub API 有 10 分钟本机缓存）
+        const info = await loadReleaseInfo(data, config);
+        if (info) setReleases(info);
       });
       const allowed = new Set(next.map((source) => ownerKey(source.provider, source.owner)));
       const kept = (snapshot?.plugins ?? []).filter((plugin) => allowed.has(ownerKey(plugin.provider, plugin.owner)));
@@ -631,17 +636,17 @@ writeGithubToken("");
   const sample = rows[0] ?? pool[0];
 
   const channels = useMemo(() => {
-    const list: { id: Channel; label: string; version: string }[] = [];
-    // 版本优先用构建时抓下来的 data/versions.json，config.json 里的只是兜底
-    const latest = versions?.latest ?? config.magpieVersion;
-    const stable = versions?.stable ?? config.magpieStableVersion;
-    if (latest) list.push({ id: "latest", label: "最新版", version: latest });
+    const list: { id: Channel; label: string; version: string; at?: string }[] = [];
+    // 最新版每次访问现问（本机缓存 10 分钟）；稳定版来自构建快照 data/versions.json
+    const latest = releases?.latest ?? versions?.latest ?? config.magpieVersion;
+    const stable = releases?.stable ?? versions?.stable ?? config.magpieStableVersion;
+    if (latest) list.push({ id: "latest", label: "最新版", version: latest, at: releases?.latestAt });
     if (stable) list.push({ id: "stable", label: "稳定版", version: stable });
     return list;
-  }, [versions]);
+  }, [releases, versions]);
 
-  const activeVersion =
-    channels.find((item) => item.id === channel)?.version ?? versions?.latest ?? config.magpieVersion ?? "";
+  const activeChannel = channels.find((item) => item.id === channel) ?? channels[0];
+  const activeVersion = activeChannel?.version ?? releases?.latest ?? config.magpieVersion ?? "";
 
   const sourceStats = authorGroups.flatMap((group) =>
     group.items.map((item) => ({
@@ -667,8 +672,8 @@ writeGithubToken("");
   const primaryTarget = useMemo(() => {
     const group = PLATFORMS.find((item) => item.key === platform);
     if (!group) return "https://usemagpie.ai/download";
-    return `https://github.com/yetone/magpie-releases/releases/download/v${activeVersion}/${group.archs[0].file}`;
-  }, [platform, activeVersion]);
+    return assetUrl(activeChannel?.id ?? "latest", activeVersion, group.archs[0].file);
+  }, [platform, activeVersion, activeChannel?.id]);
 
   // 点空白处或按 Esc 收起下载菜单
   useEffect(() => {
@@ -827,7 +832,7 @@ writeGithubToken("");
                           <a
                             key={arch.label}
                             role="menuitem"
-                            href={`https://github.com/yetone/magpie-releases/releases/download/v${activeVersion}/${arch.file}`}
+                            href={assetUrl(activeChannel?.id ?? "latest", activeVersion, arch.file)}
                             target="_blank"
                             rel="noreferrer"
                             onClick={() => setDownloadOpen(false)}
@@ -862,6 +867,7 @@ writeGithubToken("");
                   type="button"
                   role="tab"
                   aria-selected={channel === item.id}
+                  title={item.at ? `${item.label} v${item.version}，发布于 ${formatDate(item.at)}` : undefined}
                   onClick={() => setChannel(item.id)}
                   className={cn(
                     "rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
