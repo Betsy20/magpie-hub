@@ -88,7 +88,6 @@ export function SettingsDialog({
         tabIndex={-1}
         className="max-h-[88dvh] overflow-y-auto p-4 sm:max-w-md sm:p-6"
         onOpenAutoFocus={(event) => {
-          // 不聚焦输入框（手机弹键盘），但把焦点移进弹窗，读屏能读到标题
           event.preventDefault();
           window.setTimeout(() => contentRef.current?.focus(), 20);
         }}

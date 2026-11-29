@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** 作者/站点头像；加载失败就退回首字母，避免裂图。 */
 export function AuthorAvatar({
   src,
   name,

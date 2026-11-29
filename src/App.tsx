@@ -35,7 +35,7 @@ import {
 } from "@/lib/github";
 import { ownerKey } from "@/lib/keys";
 import { assetUrl, loadReleaseInfo, type ReleaseInfo } from "@/lib/releases";
-import { readJson, storageKeys, writeJson } from "@/lib/storage";
+import { readJson, readStringArray, storageKeys, writeJson } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
 const config = siteConfig as {
@@ -55,15 +55,12 @@ const defaultSources: SourceConfig[] = (config.sources ?? [])
   .filter((source) => source.owner)
   .map((source) => ({ provider: source.provider, owner: source.owner as string }));
 
-/** 版心与参考站一致：1080px */
-const wrap = "mx-auto w-full max-w-[1080px] px-4 sm:px-6";
+const pageWidth = "mx-auto w-full max-w-[1080px] px-4 sm:px-6";
 
-/** 收起后的浮动条要把当前筛选状态写出来 */
-const LABEL_OF = (value: Filter) => FILTERS.find((item) => item.value === value)?.label ?? "全部";
+const FILTER_LABEL_TEXT = (value: Filter) => FILTERS.find((item) => item.value === value)?.label ?? "全部";
 
 type Platform = "mac" | "windows" | "linux" | "other";
 
-/** 下载按钮上的系统标记：按访客系统切换，图标照 usemagpie 的取法 */
 function PlatformIcon({ platform, className }: { platform: Platform; className?: string }) {
   if (platform === "mac") {
     return (
@@ -113,7 +110,6 @@ const DOWNLOAD_LABEL: Record<Platform, string> = {
 
 type Channel = "latest" | "stable";
 
-/** 与 usemagpie.ai 下载页一致的三个平台与各自的安装包 */
 const PLATFORMS: {
   key: Platform;
   name: string;
@@ -170,10 +166,9 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("updated");
 const [channel, setChannel] = useState<Channel>("latest");
-  // 收藏 = GitHub 仓库的真实 star：token 只在本机，ghStars 缓存已 star 的 owner/repo
+  const [favorites, setFavorites] = useState<Set<string>>(() => new Set(readStringArray(storageKeys.stars)));
   const [ghToken, setGhToken] = useState<string>(() => readGithubToken());
   const [ghViewer, setGhViewer] = useState<GithubViewer | null>(null);
-  const [ghStars, setGhStars] = useState<Set<string>>(() => new Set<string>());
   const [starBusy, setStarBusy] = useState<Set<string>>(() => new Set<string>());
   const [ghOpen, setGhOpen] = useState(false);
   const [ghError, setGhError] = useState<string | null>(null);
@@ -184,7 +179,6 @@ const [channel, setChannel] = useState<Channel>("latest");
   const [downloadOpen, setDownloadOpen] = useState(false);
   const downloadRef = useRef<HTMLDivElement | null>(null);
 
-  // 手机 / 平板：没有本机 magpie，一键安装只能退回复制命令
   const isMobile = useMemo(() => {
     if (typeof navigator === "undefined") return false;
     const forced = new URLSearchParams(location.search).get("mobile");
@@ -193,7 +187,6 @@ const [channel, setChannel] = useState<Channel>("latest");
     return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.matchMedia("(pointer: coarse)").matches;
   }, []);
 
-  // 探测本机 magpie 网关（默认 3425）；no-cors 只看能不能连通，不看内容
   const [magpieOnline, setMagpieOnline] = useState(false);
   useEffect(() => {
     if (isMobile) return;
@@ -207,7 +200,6 @@ const [channel, setChannel] = useState<Channel>("latest");
         .finally(() => window.clearTimeout(timer));
     };
     probe();
-    // magpie 可能稍后才启动，隔一会儿重探一次
     const interval = window.setInterval(probe, 20000);
     return () => {
       window.clearInterval(interval);
@@ -215,7 +207,6 @@ const [channel, setChannel] = useState<Channel>("latest");
     };
   }, [isMobile]);
 
-  // 顶部栏只在页面滚动后才出现下边线；滚过 200px 把搜索/筛选收成一条
   useEffect(() => {
     let lastY = 0;
     const update = () => {
@@ -227,13 +218,11 @@ setScrolled(y > 4);
       if (y < 60) {
         setPanelExpanded(false);
       } else if (y > 200 && delta > 2) {
-        // 展开过一次也没用：继续往下滑就重新收成一条
         setPanelExpanded(false);
       }
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    // 惯性滚动不一定每次都触发 scroll，低频兜底一次
     const timer = window.setInterval(update, 500);
     return () => {
       window.removeEventListener("scroll", update);
@@ -265,7 +254,7 @@ const primaryOwner = sources.find((source) => source.provider === "github")?.own
   );
 
 const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase();
-  const isStarred = (plugin: Plugin) => ghStars.has(starKey(plugin));
+  const isStarred = (plugin: Plugin) => favorites.has(starKey(plugin));
 
   async function sync(list: SourceConfig[] = sources, silent = false) {
     const githubSources = list.filter((source) => source.provider === "github" && source.owner);
@@ -304,7 +293,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     return done > 0;
   }
 
-  // 键盘：/ 聚焦搜索，Esc 清空搜索（有弹窗打开时不抢键）
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -359,7 +347,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       const snapshot = await loadSnapshot();
       void loadVersions().then(async (data) => {
         if (data) setVersions(data);
-        // 每次访问都拿当下的最新版本（GitHub API 有 10 分钟本机缓存）
         const info = await loadReleaseInfo(data, config);
         if (info) setReleases(info);
       });
@@ -373,7 +360,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       }
       setLoading(false);
 
-      // 快照里没有的作者（刚在设置里加的）或开了自动同步，都需要拉一次
       const missingOwner = next.some(
         (source) =>
           source.provider === "github" &&
@@ -395,8 +381,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     [plugins]
   );
 
-  // 作者筛选作用在「可见」之上，状态与关键词再作用在这之上
-  const pool = useMemo(
+  const filteredPlugins = useMemo(
     () =>
       ownerFilter
         ? visible.filter((plugin) => ownerKey(plugin.provider, plugin.owner) === ownerFilter.toLowerCase())
@@ -410,18 +395,17 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
 
   const counts = useMemo<Record<Filter, number>>(
     () => ({
-      all: pool.length,
-      active: pool.filter((plugin) => !plugin.paused).length,
-      starred: pool.filter((plugin) => isStarred(plugin)).length,
-      paused: pool.filter((plugin) => plugin.paused).length
+      all: filteredPlugins.length,
+      active: filteredPlugins.filter((plugin) => !plugin.paused).length,
+      starred: filteredPlugins.filter((plugin) => isStarred(plugin)).length,
+      paused: filteredPlugins.filter((plugin) => plugin.paused).length
     }),
-// eslint-disable-next-line react-hooks/exhaustive-deps
-    [pool, ghStars]
+    [filteredPlugins, favorites]
   );
 
-  const rows = useMemo(() => {
+  const sortedPlugins = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = pool.filter((plugin) => {
+    const filtered = filteredPlugins.filter((plugin) => {
       if (filter === "active" && plugin.paused) return false;
       if (filter === "paused" && !plugin.paused) return false;
       if (filter === "starred" && !isStarred(plugin)) return false;
@@ -441,7 +425,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       return haystack.includes(q);
     });
 
-    // 收藏只改图标，不参与排序，避免点一下整页卡片跳位
     const decorated = filtered.map((plugin) => ({
       plugin,
       time: new Date(plugin.updatedAt).getTime() || 0
@@ -454,14 +437,11 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       return b.time - a.time;
     });
     return decorated.map((item) => item.plugin);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pool, query, filter, sort, ghStars]);
+  }, [filteredPlugins, query, filter, sort, favorites]);
 
-  // token 变了就先验一遍，验不过直接清掉，别让用户对着无效 token 点空
   useEffect(() => {
     if (!ghToken) {
       setGhViewer(null);
-      setGhStars(new Set<string>());
       return;
     }
     let cancelled = false;
@@ -483,12 +463,10 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     };
   }, [ghToken]);
 
-  // 当前列表里每个 GitHub 仓库拉一次 star 状态，并发 5，避免触发二级限流
   const githubRepoKeys = useMemo(
     () =>
-      Array.from(new Set(pool.filter((plugin) => plugin.provider === "github").map(starKey))).join(","),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pool]
+      Array.from(new Set(filteredPlugins.filter((plugin) => plugin.provider === "github").map(starKey))).join(","),
+    [filteredPlugins]
   );
 
   useEffect(() => {
@@ -504,11 +482,10 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
         }
       });
       if (cancelled) return;
-      setGhStars((previous) => {
+      setFavorites((previous) => {
         const next = new Set(previous);
         for (const [key, value] of entries) {
           if (value === true) next.add(key);
-          else if (value === false) next.delete(key);
         }
         return next;
       });
@@ -519,35 +496,28 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
   }, [ghToken, githubRepoKeys]);
 
   async function toggleStar(plugin: Plugin) {
-    if (plugin.provider !== "github") {
-      toast.error("Gitee 仓库还不支持一键 star，点右侧外链去仓库页收藏");
-      return;
-    }
-    if (!ghToken) {
-      setGhOpen(true);
-      return;
-    }
     const key = starKey(plugin);
-    if (starBusy.has(key)) return;
-    const next = !ghStars.has(key);
-    setStarBusy((previous) => new Set(previous).add(key));
-    setGhStars((previous) => {
+    const nextFavorited = !favorites.has(key);
+
+    setFavorites((previous) => {
       const updated = new Set(previous);
-      if (next) updated.add(key);
+      if (nextFavorited) updated.add(key);
       else updated.delete(key);
+      writeJson(storageKeys.stars, [...updated]);
       return updated;
     });
+
+    if (!ghToken || plugin.provider !== "github") {
+      toast.success(nextFavorited ? `已收藏 ${plugin.repo}` : `已取消收藏 ${plugin.repo}`);
+      return;
+    }
+
+    setStarBusy((previous) => new Set(previous).add(key));
     try {
-      await setStarred(ghToken, plugin.owner, plugin.repo, next);
-      toast.success(next ? `已在 GitHub star ${plugin.repo}` : `已取消 star ${plugin.repo}`);
+      await setStarred(ghToken, plugin.owner, plugin.repo, nextFavorited);
+      toast.success(nextFavorited ? `已收藏，并在 GitHub 上 star 了 ${plugin.repo}` : `已取消收藏，并撤销了 star`);
     } catch (error) {
-      setGhStars((previous) => {
-        const updated = new Set(previous);
-        if (next) updated.delete(key);
-        else updated.add(key);
-        return updated;
-      });
-      toast.error(error instanceof Error ? error.message : "star 失败");
+      toast.warning(`收藏已保存到本机，但 GitHub 上没改成功：${error instanceof Error ? error.message : "未知错误"}`);
     } finally {
       setStarBusy((previous) => {
         const updated = new Set(previous);
@@ -564,17 +534,16 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     setGhViewer(viewer);
     setGhError(null);
     setGhOpen(false);
-    toast.success(`已连接 @${viewer.login}，收藏会写进 GitHub`);
+    toast.success(`已连接 @${viewer.login}。之后的收藏会同时写入 GitHub star。`);
   }
 
   function disconnectGithub() {
     writeGithubToken("");
     setGhToken("");
     setGhViewer(null);
-    setGhStars(new Set<string>());
     setGhError(null);
     setGhOpen(false);
-    toast.message("已断开 GitHub，收藏状态不再同步");
+    toast.message("已断开 GitHub。收藏仍保存在本机，只是不再写入 star。");
   }
 
   async function handleSave(nextSources: SourceConfig[], nextLive: boolean) {
@@ -586,7 +555,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     setSettingsOpen(false);
     setOwnerFilter(null);
 
-    // 被移除的作者，卡片一起撤掉；剩下的保持原样
     setPlugins((previous) =>
       previous.filter((plugin) =>
         nextSources.some(
@@ -606,12 +574,10 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       Object.values(storageKeys).forEach((key) => localStorage.removeItem(key));
       localStorage.removeItem("theme");
     } catch {
-      /* 存储被禁用也继续 */
     }
     try {
       sessionStorage.removeItem(storageKeys.intro);
     } catch {
-      /* 忽略 */
     }
     setSettingsOpen(false);
 writeGithubToken("");
@@ -629,11 +595,10 @@ writeGithubToken("");
   }
 
   const hasFilters = filter !== "all" || query.trim().length > 0 || ownerFilter !== null;
-  const sample = rows[0] ?? pool[0];
+  const sample = sortedPlugins[0] ?? filteredPlugins[0];
 
   const channels = useMemo(() => {
     const list: { id: Channel; label: string; version: string; at?: string }[] = [];
-    // 最新版每次访问现问（本机缓存 10 分钟）；稳定版来自构建快照 data/versions.json
     const latest = releases?.latest ?? versions?.latest ?? config.magpieVersion;
     const stable = releases?.stable ?? versions?.stable ?? config.magpieStableVersion;
     if (latest) list.push({ id: "latest", label: "最新版", version: latest, at: releases?.latestAt });
@@ -647,8 +612,8 @@ writeGithubToken("");
   const sourceStats = authorGroups.flatMap((group) =>
     group.items.map((item) => ({
       ...item,
-      total: pool.filter((plugin) => plugin.provider === item.provider && plugin.owner === item.owner).length,
-      latest: pool
+      total: filteredPlugins.filter((plugin) => plugin.provider === item.provider && plugin.owner === item.owner).length,
+      latest: filteredPlugins
         .filter((plugin) => plugin.provider === item.provider && plugin.owner === item.owner)
         .reduce<string | null>((latest, plugin) => {
           if (!latest) return plugin.updatedAt;
@@ -664,14 +629,12 @@ writeGithubToken("");
 
   const platform = useMemo<Platform>(() => detectPlatform(), []);
 
-  // 主按钮：访客系统对应的默认架构；识别不出系统时交给官网按 UA 配对
   const primaryTarget = useMemo(() => {
     const group = PLATFORMS.find((item) => item.key === platform);
     if (!group) return "https://usemagpie.ai/download";
     return assetUrl(activeChannel?.id ?? "latest", activeVersion, group.archs[0].file);
   }, [platform, activeVersion, activeChannel?.id]);
 
-  // 点空白处或按 Esc 收起下载菜单
   useEffect(() => {
     if (!downloadOpen) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -697,7 +660,7 @@ writeGithubToken("");
             scrolled && "border-b"
           )}
         >
-          <div className={cn(wrap, "flex h-[60px] items-center gap-2.5 sm:gap-3")}>
+          <div className={cn(pageWidth, "flex h-[60px] items-center gap-2.5 sm:gap-3")}>
             <a
               href="./"
               onClick={(event) => {
@@ -773,7 +736,7 @@ writeGithubToken("");
         </header>
 
         <main className="flex-1">
-          <section className={cn(wrap, "pt-10 pb-2 text-center sm:pt-14")}>
+          <section className={cn(pageWidth, "pt-10 pb-2 text-center sm:pt-14")}>
             <img
               src={new URL("img/magpie.svg", document.baseURI).href}
               alt=""
@@ -788,7 +751,7 @@ writeGithubToken("");
               免费、开源、原生。支持 macOS、Windows 和 Linux。
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-pageWidth items-center justify-center gap-3">
               <div ref={downloadRef} className="relative">
                 <div className="inline-flex overflow-hidden rounded-[10px]">
                   <Button size="lg" className="gap-2 rounded-none" asChild>
@@ -874,16 +837,12 @@ writeGithubToken("");
             </div>
           </section>
 
-          <section id="plugins" className={cn(wrap, "pt-10 sm:pt-12")}>
+          <section id="plugins" className={cn(pageWidth, "pt-10 sm:pt-12")}>
             <p className="eyebrow mb-3">插件</p>
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div className="flex flex-pageWidth items-end justify-between gap-x-8 gap-y-3">
               <h2 className="text-[clamp(1.875rem,4vw,2.625rem)] font-[680] leading-[1.1] tracking-[-0.02em]">
                 一条命令，装进 magpie。
               </h2>
-              <span className="pb-1 text-[13px] text-ink-3">
-                {snapshotAt ? `快照 ${formatDate(snapshotAt)}` : "实时数据"}
-                {liveAt ? ` · 已同步 ${formatDate(liveAt)}` : ""}
-              </span>
             </div>
             <div
               className="sticky top-[60px] z-30 -mx-4 mt-5 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
@@ -902,11 +861,11 @@ writeGithubToken("");
                 >
                   <SlidersHorizontal className="size-3.5" />
 <span className="truncate font-medium text-ink">
-                    {LABEL_OF(filter)}
+                    {FILTER_LABEL_TEXT(filter)}
                     {activeOwner ? ` · @${activeOwner}` : ""}
                     {query.trim() ? ` · “${query.trim()}”` : ""}
                   </span>
-                  <span className="tabular-nums">{rows.length} 个</span>
+                  <span className="tabular-nums">{sortedPlugins.length} 个</span>
                   <ChevronDown className="ml-auto size-4 shrink-0" />
                 </motion.button>
               ) : (
@@ -949,14 +908,10 @@ writeGithubToken("");
                   </div>
                 ))}
               </div>
-            ) : rows.length ? (
-              // 瀑布流：卡片高矮由内容决定，不做栅格对齐（简介长短差太多，硬对齐反而参差）
-              <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
-                {rows.map((plugin, index) => (
-                  <div
-                    key={`${plugin.provider}:${plugin.owner}/${plugin.repo}`}
-                    className="mb-3 break-inside-avoid sm:mb-4"
-                  >
+            ) : sortedPlugins.length ? (
+              <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+                {sortedPlugins.map((plugin, index) => (
+                  <div key={`${plugin.provider}:${plugin.owner}/${plugin.repo}`} className="min-w-0">
                     <PluginCard
                       index={index}
                       plugin={plugin}
@@ -996,7 +951,7 @@ writeGithubToken("");
             )}
           </section>
 
-          <section id="sources" className={cn(wrap, "pt-16 sm:pt-20")}>
+          <section id="sources" className={cn(pageWidth, "pt-16 sm:pt-20")}>
             <p className="eyebrow mb-3">数据来源</p>
             <h2 className="text-[clamp(1.875rem,4vw,2.625rem)] font-[680] leading-[1.1] tracking-[-0.02em]">
               插件从这些仓库读出来。
@@ -1048,7 +1003,7 @@ writeGithubToken("");
             </div>
           </section>
 
-          <section className={cn(wrap, "pt-24 pb-20 text-center sm:pt-28")} id="get">
+          <section className={cn(pageWidth, "pt-24 pb-20 text-center sm:pt-28")} id="get">
             <img
               src={new URL("owner.png", document.baseURI).href}
               alt=""
@@ -1059,7 +1014,7 @@ writeGithubToken("");
             <h2 className="mx-auto mt-5 max-w-[16em] text-[clamp(1.75rem,3.6vw,2.25rem)] font-[680] leading-[1.15] tracking-[-0.02em]">
               每个插件，一条命令。
             </h2>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-pageWidth items-center justify-center gap-3">
               <Button
                 size="lg"
                 onClick={() => {
@@ -1079,7 +1034,7 @@ writeGithubToken("");
               </Button>
             </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-10 flex flex-pageWidth justify-center gap-3">
               {[
                 { label: "本机 magpie", value: magpieOnline ? "已连接" : isMobile ? "不探测" : "未检测到" },
                 { label: "GitHub 收藏", value: ghViewer ? `@${ghViewer.login}` : "未连接" }
@@ -1097,7 +1052,7 @@ writeGithubToken("");
         </main>
 
         <footer className="border-t py-6 text-[13px] text-ink-3">
-          <div className={cn(wrap, "flex flex-wrap items-center justify-between gap-x-6 gap-y-4")}>
+          <div className={cn(pageWidth, "flex flex-pageWidth items-center justify-between gap-x-6 gap-y-4")}>
             <a
               href="https://github.com/yetone/magpie"
               target="_blank"
@@ -1107,7 +1062,7 @@ writeGithubToken("");
               <AuthorAvatar src={magpie?.avatar ?? null} name={magpie?.owner ?? "yetone"} className="size-5 rounded-full" />
               magpie <span className="text-ink-3/70">@{magpie?.owner ?? "yetone"}</span>
             </a>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex flex-pageWidth items-center gap-x-5 gap-y-3">
               {authorGroups.map((group) => (
                 <div key={group.provider} className="flex items-center gap-2">
                   <div className="flex items-center gap-2">
@@ -1131,7 +1086,7 @@ writeGithubToken("");
               ))}
             </div>
           </div>
-          <div className={cn(wrap, "mt-4 text-[12.5px] text-ink-3/80")}>© 2026 {config.title} · 插件版权归各自作者所有</div>
+          <div className={cn(pageWidth, "mt-4 text-[12.5px] text-ink-3/80")}>© 2026 {config.title} · 插件版权归各自作者所有</div>
         </footer>
 
         <ScrollButtons />

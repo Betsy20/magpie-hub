@@ -1,5 +1,11 @@
 import { installFor, isPaused, isPluginRepo } from "../../shared/filters.mjs";
 
+const matchesPluginRepo = isPluginRepo as (repo: {
+  name?: string;
+  description?: string | null;
+  topics?: string[];
+}) => boolean;
+
 export type Provider = "github" | "gitee";
 
 export interface Plugin {
@@ -49,7 +55,6 @@ export async function loadSnapshot(): Promise<Snapshot | null> {
   }
 }
 
-/** 构建时抓下来的 magpie 版本号（public/data/versions.json），避免 config.json 里的数字腐烂。 */
 export interface Versions {
   latest?: string;
   stable?: string;
@@ -124,10 +129,13 @@ function fromLiveRepo(repo: LiveRepo, owner: string): Plugin {
   };
 }
 
-/** 实时列表决定“有哪些仓库”，快照补齐版本号、中文简介和图标。 */
 function mergeLive(repos: LiveRepo[], owner: string, previous: Plugin[]): Plugin[] {
   const byRepo = new Map(previous.map((plugin) => [plugin.repo, plugin]));
-  return repos.filter(isPluginRepo).map((repo) => {
+  return repos
+    .filter((repo) =>
+      matchesPluginRepo({ name: repo.name, description: repo.description ?? "", topics: repo.topics ?? [] })
+    )
+    .map((repo) => {
     const prev = byRepo.get(repo.name);
     if (!prev) return fromLiveRepo(repo, owner);
     return {
@@ -141,7 +149,6 @@ function mergeLive(repos: LiveRepo[], owner: string, previous: Plugin[]): Plugin
   });
 }
 
-/** 只替换这个 GitHub 作者的那部分，Gitee 等其他来源原样保留。 */
 export function applyLive(owner: string, repos: LiveRepo[], previous: Plugin[]): Plugin[] {
   const isSameOwner = (plugin: Plugin) => plugin.provider === "github" && plugin.owner === owner;
   return [
