@@ -1081,7 +1081,6 @@ writeGithubToken("");
 
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               {[
-                { label: "数据快照", value: plugins.length ? "已加载" : "未生成" },
                 { label: "本机 magpie", value: magpieOnline ? "已连接" : isMobile ? "不探测" : "未检测到" },
                 { label: "GitHub 收藏", value: ghViewer ? `@${ghViewer.login}` : "未连接" }
               ].map((cell) => (
