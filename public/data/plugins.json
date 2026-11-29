@@ -28,6 +28,38 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-officeace",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
+      "displayName": "华为云 HUAWEI",
+      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
+      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
+      "version": "0.3.6",
+      "npmName": "magpie-officeace",
+      "providers": [
+        "officeace",
+        "codearts"
+      ],
+      "paused": false,
+      "stars": 11,
+      "topics": [
+        "agentarts",
+        "huawei",
+        "maas",
+        "magpie",
+        "magpie-plugin",
+        "officeace",
+        "opencode",
+        "opencode-plugin"
+      ],
+      "updatedAt": "2026-11-29T11:32:19Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
+      "install": "magpie plugin add github:MYCF711/magpie-officeace"
+    },
+    {
+      "provider": "github",
       "owner": "baijiu666",
       "repo": "magpie-mCloud",
       "host": "github.com",
@@ -35,13 +67,13 @@
       "displayName": "移动云盘灵犀",
       "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
       "summary": "把中国移动云盘「灵犀」AI 接进 magpie。",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "npmName": "magpie-mCloud",
       "providers": [],
       "paused": false,
       "stars": 0,
       "topics": [],
-      "updatedAt": "2026-11-29T08:50:21Z",
+      "updatedAt": "2026-11-29T10:43:21Z",
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
       "install": "magpie plugin add github:baijiu666/magpie-mCloud"
@@ -61,7 +93,7 @@
         "qwenapp"
       ],
       "paused": false,
-      "stars": 4,
+      "stars": 5,
       "topics": [],
       "updatedAt": "2026-11-29T08:17:09Z",
       "npmVersion": null,
@@ -157,38 +189,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-3294798852-magpie-doubao-work.png",
       "install": "magpie plugin add github:3294798852/magpie-doubao-work"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-officeace",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
-      "displayName": "华为云 HUAWEI",
-      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
-      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
-      "version": "0.3.5",
-      "npmName": "magpie-officeace",
-      "providers": [
-        "officeace",
-        "codearts"
-      ],
-      "paused": false,
-      "stars": 11,
-      "topics": [
-        "agentarts",
-        "huawei",
-        "maas",
-        "magpie",
-        "magpie-plugin",
-        "officeace",
-        "opencode",
-        "opencode-plugin"
-      ],
-      "updatedAt": "2026-11-26T13:49:30Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
-      "install": "magpie plugin add github:MYCF711/magpie-officeace"
     },
     {
       "provider": "github",
@@ -393,7 +393,7 @@
         "croli"
       ],
       "paused": false,
-      "stars": 7,
+      "stars": 8,
       "topics": [
         "claude",
         "croli",
