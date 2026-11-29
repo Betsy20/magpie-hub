@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { installFor, isPaused, isPluginRepo } from "../shared/filters.mjs";
+import { pickReleaseChannels } from "../shared/releases.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const UA = "magpie-hub-build (+https://github.com/baijiu666/magpie-hub)";
@@ -410,7 +411,7 @@ const snapshot = {
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(path.join(OUT_DIR, "plugins.json"), `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 
-const STABLE_AGE_MS = 24 * 60 * 60_000;
+
 
 async function magpieReleases() {
   try {
@@ -420,19 +421,9 @@ async function magpieReleases() {
     });
     if (!res.ok) return null;
     const list = await res.json();
-    const usable = (Array.isArray(list) ? list : [])
-      .filter((item) => item?.tag_name && !item.draft && !item.prerelease)
-      .map((item) => ({
-        version: String(item.tag_name).trim().replace(/^v/i, ""),
-        publishedAt: item.published_at ?? ""
-      }));
-    if (!usable.length) return null;
-    const now = Date.now();
-    const stable = usable.find((item) => {
-      const at = Date.parse(item.publishedAt);
-      return Number.isFinite(at) && now - at >= STABLE_AGE_MS;
-    });
-    return { latest: usable[0], stable: stable ?? null };
+    const { latest, stable } = pickReleaseChannels(list);
+    if (!latest) return null;
+    return { latest, stable };
   } catch {
     return null;
   }

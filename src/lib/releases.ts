@@ -1,8 +1,9 @@
 
+import { releaseAssetUrl } from "../../shared/releases.mjs";
+
 const LATEST_API = "https://api.github.com/repos/yetone/magpie-releases/releases/latest";
 const CACHE_KEY = "magpiehub:release-latest";
 const TTL_MS = 10 * 60_000;
-export const STABLE_AGE_MS = 24 * 60 * 60_000;
 
 export interface ReleaseInfo {
   latest: string;
@@ -19,20 +20,6 @@ interface RawRelease {
 }
 
 const stripV = (tag: string) => tag.trim().replace(/^v/i, "");
-
-export function pickChannels(list: RawRelease[], now = Date.now()) {
-  const usable = list
-    .filter((item) => item?.tag_name && !item.draft && !item.prerelease)
-    .map((item) => ({ version: stripV(String(item.tag_name)), publishedAt: item.published_at ?? "" }))
-    .filter((item) => item.version);
-  const latest = usable[0] ?? null;
-  const stable =
-    usable.find((item) => {
-      const at = Date.parse(item.publishedAt);
-      return Number.isFinite(at) && now - at >= STABLE_AGE_MS;
-    }) ?? null;
-  return { latest, stable };
-}
 
 function readCache(): { latest: string; latestAt?: string } | null {
   try {
@@ -92,8 +79,8 @@ export async function loadReleaseInfo(
   return null;
 }
 
-export function assetUrl(channel: "latest" | "stable", version: string, file: string) {
-  return channel === "latest"
-    ? `https://github.com/yetone/magpie-releases/releases/latest/download/${file}`
-    : `https://github.com/yetone/magpie-releases/releases/download/v${version}/${file}`;
-}
+export const assetUrl = releaseAssetUrl as (
+  channel: "latest" | "stable",
+  version: string,
+  file: string
+) => string;
