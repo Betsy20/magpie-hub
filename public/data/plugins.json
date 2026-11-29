@@ -131,7 +131,7 @@
         "qwenapp"
       ],
       "paused": false,
-      "stars": 1,
+      "stars": 4,
       "topics": [],
       "updatedAt": "2026-11-24T07:48:26Z",
       "npmVersion": null,
@@ -233,7 +233,7 @@
         "croli"
       ],
       "paused": false,
-      "stars": 6,
+      "stars": 7,
       "topics": [
         "claude",
         "croli",
@@ -322,7 +322,7 @@
         "marvis"
       ],
       "paused": true,
-      "stars": 40,
+      "stars": 41,
       "topics": [
         "deepseek",
         "magpie-plugin",
