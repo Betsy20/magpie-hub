@@ -962,18 +962,23 @@ writeGithubToken("");
                 ))}
               </div>
             ) : rows.length ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              // 瀑布流：卡片高矮由内容决定，不做栅格对齐（简介长短差太多，硬对齐反而参差）
+              <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
                 {rows.map((plugin, index) => (
-                  <PluginCard
+                  <div
                     key={`${plugin.provider}:${plugin.owner}/${plugin.repo}`}
-                    index={index}
-                    plugin={plugin}
-                    starred={isStarred(plugin)}
-                    onToggleStar={toggleStar}
-                    starBusy={starBusy.has(starKey(plugin))}
-                    canOpenInMagpie={magpieOnline && !isMobile}
-                    isMobile={isMobile}
-                  />
+                    className="mb-3 break-inside-avoid sm:mb-4"
+                  >
+                    <PluginCard
+                      index={index}
+                      plugin={plugin}
+                      starred={isStarred(plugin)}
+                      onToggleStar={toggleStar}
+                      starBusy={starBusy.has(starKey(plugin))}
+                      canOpenInMagpie={magpieOnline && !isMobile}
+                      isMobile={isMobile}
+                    />
+                  </div>
                 ))}
               </div>
             ) : (
