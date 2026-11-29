@@ -149,7 +149,7 @@ function PluginCardBase({
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex min-h-[3.4rem] flex-wrap content-start gap-1.5 px-4 pb-4 sm:px-5">
+        <CardContent className="flex h-[54px] flex-wrap content-start gap-1.5 overflow-hidden px-4 pb-4 sm:px-5">
           {plugin.paused && (
             <Badge variant="outline" className="text-ink-3">
               维护

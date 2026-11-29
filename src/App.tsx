@@ -904,7 +904,7 @@ writeGithubToken("");
             ) : sortedPlugins.length ? (
               <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                 {sortedPlugins.map((plugin, index) => (
-                  <div key={`${plugin.provider}:${plugin.owner}/${plugin.repo}`} className="min-w-0">
+                  <div key={`${plugin.provider}:${plugin.owner}/${plugin.repo}`} className="h-full min-w-0">
                     <PluginCard
                       index={index}
                       plugin={plugin}
