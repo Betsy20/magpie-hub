@@ -32,7 +32,7 @@ export const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "全部" },
   { value: "active", label: "可用" },
   { value: "starred", label: "收藏" },
-  { value: "paused", label: "已停维护" }
+  { value: "paused", label: "维护" }
 ];
 
 const keyOf = (author: AuthorOption) => ownerKey(author.provider, author.owner);
