@@ -86,18 +86,18 @@ export function SettingsDialog({
       <DialogContent
         ref={contentRef}
         tabIndex={-1}
-        className="max-h-[88dvh] overflow-y-auto p-4 sm:max-w-md sm:p-6"
+        className="flex max-h-[min(84vh,720px)] flex-col gap-0 overflow-hidden p-0 sm:max-w-md"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           window.setTimeout(() => contentRef.current?.focus(), 20);
         }}
       >
-        <DialogHeader>
+        <DialogHeader className="shrink-0 px-4 pt-5 sm:px-6">
           <DialogTitle>设置</DialogTitle>
           <DialogDescription>作者可以加多个，GitHub 的会实时读取仓库列表。</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
           <div className="space-y-2">
             <Label htmlFor="add-author">作者来源</Label>
             <ul className="space-y-2">
@@ -167,7 +167,7 @@ export function SettingsDialog({
 
         </div>
 
-        <DialogFooter className="sticky bottom-0 -mx-4 -mb-4 flex-row items-center justify-between gap-2 border-t bg-card px-4 py-3 sm:-mx-6 sm:-mb-6">
+        <DialogFooter className="flex shrink-0 flex-row items-center justify-between gap-2 border-t bg-card px-4 py-3 sm:px-6">
           <Button
             variant="ghost"
             size="sm"
