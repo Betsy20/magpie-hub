@@ -173,13 +173,24 @@ function PluginCardBase({
             <span className="block text-[11px] text-ink-3">$ {INSTALL_PREFIX}</span>
             <span className="block truncate text-ink-2">{target}</span>
           </code>
+          {!onNpm && (
+            <p className="-mt-1 text-[0.7rem] leading-snug text-ink-3">
+              没发布到 npm：这条命令直接从 git 装，不需要 npm 包。
+            </p>
+          )}
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-[0.7rem] text-ink-3">
               更新于 {formatDate(plugin.updatedAt)}
               {plugin.stars > 0 ? ` · ★ ${plugin.stars}` : ""}
             </span>
             <div className="flex shrink-0 items-center gap-1">
-              <Button variant="secondary" size="sm" className="h-7 gap-1 px-2 text-[12px]" onClick={copyInstall}>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="h-7 gap-1 px-2 text-[12px]"
+                onClick={copyInstall}
+                title={isMobile ? "复制命令，到装了 magpie 的终端里执行" : "复制安装命令"}
+              >
                 <motion.span
                   key={copied ? "yes" : "no"}
                   initial={{ scale: 0.7, opacity: 0.6 }}
@@ -190,24 +201,21 @@ function PluginCardBase({
                 </motion.span>
                 {copied ? "已复制" : "复制"}
               </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-7"
-                onClick={openInMagpie}
-                aria-label={onNpm && canOpenInMagpie ? "在 magpie 中打开安装页" : "安装（复制命令）"}
-                title={
-                  onNpm && canOpenInMagpie
-                    ? "在 magpie 面板中打开，由你确认安装"
-                    : isMobile
-                      ? "复制安装命令"
-                      : onNpm
-                        ? "没检测到本机 magpie，点击复制命令"
-                        : "未发布到 npm，点击复制命令"
-                }
-              >
-                <AppWindow className="size-3.5" />
-              </Button>
+              {/* 深链只认 npm 包名（magpie 的原话：magpie://plugin links name a package），
+                  没发布到 npm 或没检测到本机 magpie 时，这枚按钮点了也只能复制命令 —— 干脆不显示，
+                  左边的「复制」已经在做同一件事。 */}
+              {onNpm && canOpenInMagpie && (
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="size-7"
+                  onClick={openInMagpie}
+                  aria-label="在 magpie 中打开安装页"
+                  title="在 magpie 面板中打开，由你确认安装"
+                >
+                  <AppWindow className="size-3.5" />
+                </Button>
+              )}
               <Button variant="ghost" size="icon" className="size-7" asChild>
                 <a href={repoUrl} target="_blank" rel="noreferrer" aria-label="打开仓库">
                   <ExternalLink className="size-3.5" />
