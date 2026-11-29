@@ -169,41 +169,43 @@ function PluginCardBase({
         </CardContent>
 
         <CardFooter className="mt-auto flex-col items-stretch gap-2.5 px-4 pb-4 pt-0 sm:px-5 sm:pb-5">
-          <code className="block rounded-lg border bg-code px-2.5 py-2 font-mono text-[12px] leading-snug">
+          {/* 整块命令就是复制按钮：点哪儿都能复制，不用再单独放一个「复制」 */}
+          <button
+            type="button"
+            onClick={copyInstall}
+            title="点击复制安装命令"
+            aria-label="点击复制安装命令"
+            className="group/code block w-full rounded-lg border bg-code px-2.5 py-2 text-left font-mono text-[12px] leading-snug transition-colors hover:border-ink/25 hover:bg-code/70 active:scale-[0.995]"
+          >
             <span className="block text-[11px] text-ink-3">$ {INSTALL_PREFIX}</span>
-            <span className="block truncate text-ink-2">{target}</span>
-          </code>
-          {!onNpm && (
-            <p className="-mt-1 text-[0.7rem] leading-snug text-ink-3">
-              没发布到 npm：这条命令直接从 git 装，不需要 npm 包。
-            </p>
-          )}
+            <span className="mt-0.5 flex items-center gap-1.5">
+              <span className="truncate text-ink-2">{target}</span>
+              <motion.span
+                key={copied ? "yes" : "no"}
+                initial={{ scale: 0.6, opacity: 0.5 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="ml-auto inline-flex shrink-0 items-center gap-1 text-[11px] text-ink"
+              >
+                {copied ? (
+                  <>
+                    <Check className="size-3" />
+                    已复制
+                  </>
+                ) : (
+                  <Copy className="size-3 opacity-0 transition-opacity group-hover/code:opacity-60" />
+                )}
+              </motion.span>
+            </span>
+          </button>
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-[0.7rem] text-ink-3">
               更新于 {formatDate(plugin.updatedAt)}
               {plugin.stars > 0 ? ` · ★ ${plugin.stars}` : ""}
             </span>
             <div className="flex shrink-0 items-center gap-1">
-              <Button
-                variant="secondary"
-                size="sm"
-                className="h-7 gap-1 px-2 text-[12px]"
-                onClick={copyInstall}
-                title={isMobile ? "复制命令，到装了 magpie 的终端里执行" : "复制安装命令"}
-              >
-                <motion.span
-                  key={copied ? "yes" : "no"}
-                  initial={{ scale: 0.7, opacity: 0.6 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  className="inline-flex"
-                >
-                  {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-                </motion.span>
-                {copied ? "已复制" : "复制"}
-              </Button>
               {/* 深链只认 npm 包名（magpie 的原话：magpie://plugin links name a package），
                   没发布到 npm 或没检测到本机 magpie 时，这枚按钮点了也只能复制命令 —— 干脆不显示，
-                  左边的「复制」已经在做同一件事。 */}
+                  上面的命令块本来就能点着复制。 */}
               {onNpm && canOpenInMagpie && (
                 <Button
                   variant="outline"
