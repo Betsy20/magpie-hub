@@ -31,5 +31,6 @@
   ],
   "liveOnLoad": false,
   "gateSeconds": 10,
-  "repoUrl": "https://github.com/baijiu666/magpie-hub"
+  "repoUrl": "https://github.com/baijiu666/magpie-hub",
+  "githubOAuthProxy": ""
 }

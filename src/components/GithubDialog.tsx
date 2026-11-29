@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { GithubMark } from "@/components/GithubMark";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import type { GithubViewer } from "@/lib/github";
+import { pollDeviceToken, requestDeviceCode, type DeviceCodeGrant, type GithubOAuthConfig } from "@/lib/githubOAuth";
 
 const NEW_TOKEN_URL =
   "https://github.com/settings/tokens/new?scopes=public_repo&description=magpie%20hub";
@@ -20,20 +21,34 @@ interface GithubDialogProps {
   onOpenChange: (open: boolean) => void;
   viewer: GithubViewer | null;
   error: string | null;
+  oauth: GithubOAuthConfig | null;
   onConnect: (token: string) => Promise<void>;
   onDisconnect: () => void;
 }
 
-export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onDisconnect }: GithubDialogProps) {
+export function GithubDialog({
+  open,
+  onOpenChange,
+  viewer,
+  error,
+  oauth,
+  onConnect,
+  onDisconnect
+}: GithubDialogProps) {
   const [value, setValue] = useState("");
   const [pending, setPending] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
+  const [grant, setGrant] = useState<DeviceCodeGrant | null>(null);
+  const abortRef = useRef<{ cancelled: boolean }>({ cancelled: false });
 
   useEffect(() => {
     if (open) {
       setValue("");
       setLocalError(null);
       setPending(false);
+      setGrant(null);
+      abortRef.current.cancelled = true;
+      abortRef.current = { cancelled: false };
     }
   }, [open]);
 
@@ -44,9 +59,35 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
     setLocalError(null);
     try {
       await onConnect(token);
-      setValue("");
-    } catch (error) {
-      setLocalError(error instanceof Error ? error.message : "连接失败");
+    } catch (failure) {
+      setLocalError(failure instanceof Error ? failure.message : "连接失败");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function startDeviceFlow() {
+    if (!oauth || pending) return;
+    setPending(true);
+    setLocalError(null);
+    try {
+      const nextGrant = await requestDeviceCode(oauth);
+      setGrant(nextGrant);
+      const tracker = { cancelled: false };
+      abortRef.current = tracker;
+      const token = await pollDeviceToken(
+        oauth,
+        nextGrant.deviceCode,
+        nextGrant.intervalSeconds,
+        nextGrant.expiresInSeconds
+      );
+      if (tracker.cancelled) return;
+      setGrant(null);
+      await onConnect(token);
+    } catch (failure) {
+      if (!abortRef.current.cancelled) {
+        setLocalError(failure instanceof Error ? failure.message : "授权失败");
+      }
     } finally {
       setPending(false);
     }
@@ -78,8 +119,39 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
               断开
             </Button>
           </div>
+        ) : grant ? (
+          <div className="space-y-3">
+            <p className="text-[13px] text-ink-2">在 GitHub 输入下面的验证码：</p>
+            <p className="rounded-[12px] border bg-bg-2 px-4 py-3 text-center font-mono text-[22px] tracking-[0.18em]">
+              {grant.userCode}
+            </p>
+            <Button variant="outline" size="sm" className="w-full gap-1.5" asChild>
+              <a href={grant.verificationUri} target="_blank" rel="noreferrer">
+                <GithubMark className="size-3.5" />
+                打开 GitHub 确认页
+              </a>
+            </Button>
+            <p className="flex items-center gap-1.5 text-[12px] text-ink-3">
+              <Loader2 className="size-3.5 animate-spin" />
+              等待你在 GitHub 上确认…
+            </p>
+            {shown && (
+              <p className="rounded-[10px] border border-[#c0392b]/30 bg-[#c0392b]/5 px-3 py-2 text-[12.5px] text-[#c0392b] dark:border-[#f08b7d]/30 dark:bg-[#f08b7d]/10 dark:text-[#f08b7d]">
+                {shown}
+              </p>
+            )}
+          </div>
         ) : (
           <div className="space-y-3">
+            {oauth && (
+              <>
+                <Button className="w-full gap-1.5" onClick={() => void startDeviceFlow()} disabled={pending}>
+                  {pending ? <Loader2 className="size-4 animate-spin" /> : <GithubMark className="size-4" />}
+                  用 GitHub 授权
+                </Button>
+                <p className="text-center text-[12px] text-ink-3">或使用 token 手动连接</p>
+              </>
+            )}
             <div className="space-y-1.5">
               <label htmlFor="gh-token" className="text-[12.5px] font-medium text-ink-2">
                 Personal access token
@@ -119,6 +191,18 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
           {viewer ? (
             <Button size="sm" onClick={() => onOpenChange(false)}>
               完成
+            </Button>
+          ) : grant ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                abortRef.current.cancelled = true;
+                setGrant(null);
+                setPending(false);
+              }}
+            >
+              取消
             </Button>
           ) : (
             <>

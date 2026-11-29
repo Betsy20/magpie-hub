@@ -49,6 +49,7 @@ const config = siteConfig as {
   liveOnLoad: boolean;
   gateSeconds: number;
   repoUrl?: string;
+  githubOAuthProxy?: string;
 };
 
 const defaultSources: SourceConfig[] = (config.sources ?? [])
@@ -163,6 +164,13 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("updated");
 const [channel, setChannel] = useState<Channel>("latest");
+  const githubOAuth = useMemo(
+    () =>
+      config.githubOAuthProxy
+        ? { proxyUrl: config.githubOAuthProxy.replace(/\/$/, ""), scope: "public_repo" }
+        : null,
+    []
+  );
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set(readStringArray(storageKeys.stars)));
   const [ghToken, setGhToken] = useState<string>(() => readGithubToken());
   const [ghViewer, setGhViewer] = useState<GithubViewer | null>(null);
@@ -1089,6 +1097,7 @@ writeGithubToken("");
           onOpenChange={setGhOpen}
           viewer={ghViewer}
           error={ghError}
+          oauth={githubOAuth}
           onConnect={connectGithub}
           onDisconnect={disconnectGithub}
         />
