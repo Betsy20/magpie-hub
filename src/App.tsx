@@ -752,7 +752,7 @@ writeGithubToken("");
               免费、开源、原生。支持 macOS、Windows 和 Linux。
             </p>
 
-            <div className="mt-7 flex flex-pageWidth items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <div ref={downloadRef} className="relative">
                 <div className="inline-flex overflow-hidden rounded-[10px]">
                   <Button size="lg" className="gap-2 rounded-none" asChild>
@@ -840,7 +840,7 @@ writeGithubToken("");
 
           <section id="plugins" className={cn(pageWidth, "pt-10 sm:pt-12")}>
             <p className="eyebrow mb-3">插件</p>
-            <div className="flex flex-pageWidth items-end justify-between gap-x-8 gap-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <h2 className="text-[clamp(1.875rem,4vw,2.625rem)] font-[680] leading-[1.1] tracking-[-0.02em]">
                 一条命令，装进 magpie。
               </h2>
@@ -1015,7 +1015,7 @@ writeGithubToken("");
             <h2 className="mx-auto mt-5 max-w-[16em] text-[clamp(1.5rem,7vw,2.25rem)] font-[680] leading-[1.15] tracking-[-0.02em]">
               每个插件，一条命令。
             </h2>
-            <div className="mt-7 flex flex-pageWidth items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Button
                 size="lg"
                 onClick={() => {
@@ -1035,7 +1035,7 @@ writeGithubToken("");
               </Button>
             </div>
 
-            <div className="mt-10 flex flex-pageWidth justify-center gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               {[
                 { label: "本机 magpie", value: magpieOnline ? "已连接" : isMobile ? "不探测" : "未检测到" },
                 { label: "GitHub 收藏", value: ghViewer ? `@${ghViewer.login}` : "未连接" }
@@ -1053,7 +1053,7 @@ writeGithubToken("");
         </main>
 
         <footer className="border-t py-6 text-[13px] text-ink-3">
-          <div className={cn(pageWidth, "flex flex-pageWidth items-center justify-between gap-x-6 gap-y-4")}>
+          <div className={cn(pageWidth, "flex flex-wrap items-center justify-between gap-x-6 gap-y-4")}>
             <a
               href="https://github.com/yetone/magpie"
               target="_blank"
@@ -1063,7 +1063,7 @@ writeGithubToken("");
               <AuthorAvatar src={magpie?.avatar ?? null} name={magpie?.owner ?? "yetone"} className="size-5 rounded-full" />
               magpie <span className="text-ink-3/70">@{magpie?.owner ?? "yetone"}</span>
             </a>
-            <div className="flex flex-pageWidth items-center gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               {authorGroups.map((group) => (
                 <div key={group.provider} className="flex items-center gap-2">
                   <div className="flex items-center gap-2">
