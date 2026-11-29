@@ -30,6 +30,7 @@ export interface Author {
 }
 
 export interface Snapshot {
+  generatedAt?: string;
   authors?: Author[];
   magpie?: { owner: string; avatar: string | null };
   plugins: Plugin[];
@@ -43,6 +44,27 @@ export async function loadSnapshot(): Promise<Snapshot | null> {
     });
     if (!res.ok) return null;
     return (await res.json()) as Snapshot;
+  } catch {
+    return null;
+  }
+}
+
+/** 构建时抓下来的 magpie 版本号（public/data/versions.json），避免 config.json 里的数字腐烂。 */
+export interface Versions {
+  latest?: string;
+  stable?: string;
+  fetchedAt?: string;
+}
+
+export async function loadVersions(): Promise<Versions | null> {
+  try {
+    const res = await fetch(new URL("data/versions.json", document.baseURI), {
+      cache: "no-cache",
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as Versions;
+    return typeof data?.latest === "string" && data.latest ? data : null;
   } catch {
     return null;
   }

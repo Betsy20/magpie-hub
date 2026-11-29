@@ -102,16 +102,13 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const timer = window.setTimeout(() => setReady(true), Math.max(0, seconds) * 1000);
     setLeft(seconds);
     const tick = window.setInterval(() => {
       setLeft((value) => (value <= 1 ? 0 : value - 1));
     }, 1000);
-    const timer = window.setTimeout(() => setReady(true), Math.max(0, seconds) * 1000);
 
-    const node = rootRef.current;
-    const parent = node?.parentElement ?? null;
-
-    // 遮罩后面的所有兄弟节点（含后面才挂载的滚动按钮）全部 inert
+    // 遮罩后面**所有兄弟节点**（含后面才挂载的滚动按钮）全部 inert，键盘也走不出公告
     const setSiblingsInert = (inert: boolean) => {
       const host = rootRef.current?.parentElement;
       if (!host) return;
@@ -120,6 +117,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
       });
     };
     setSiblingsInert(true);
+    // 兄弟节点会随渲染增删，隔一会儿补一次
     const inertTimer = window.setInterval(() => setSiblingsInert(true), 300);
 
     const blockKeys = (event: KeyboardEvent) => {
@@ -148,6 +146,8 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
     document.addEventListener("keydown", blockKeys, true);
 
     // 被 hook / 脚本移除后自动挂回去（监听整棵 DOM，节点被谁摘掉都能发现）
+    const node = rootRef.current;
+    const parent = node?.parentElement ?? null;
     const observer = new MutationObserver(() => {
       const current = rootRef.current;
       if (!current || document.body.contains(current)) return;
@@ -189,7 +189,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
               initial={{ opacity: 0, y: 14, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full rounded-2xl border bg-card p-4 text-card-foreground shadow-2xl sm:p-6"
+              className="w-full rounded-[16px] border bg-card p-4 text-ink shadow-card sm:p-6"
             >
               <div className="flex items-center gap-2">
                 <AuthorAvatar src="owner.png" name="M" className="size-6 rounded-md border" />
@@ -202,7 +202,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
                 <section className="space-y-2">
                   <p className="text-sm font-medium">1 · 复制指令直接安装</p>
                   <div className="flex items-start gap-2">
-                    <code className="scrollbar-none min-w-0 flex-1 overflow-x-auto rounded-md bg-muted px-2.5 py-2 font-mono text-[11.5px] leading-relaxed whitespace-nowrap text-muted-foreground">
+                    <code className="scrollbar-none min-w-0 flex-1 overflow-x-auto rounded-lg border bg-code px-2.5 py-2 font-mono text-[11.5px] leading-relaxed whitespace-nowrap text-ink-2">
                       {install}
                     </code>
                     <Button
@@ -227,9 +227,9 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
                     </Button>
                   </div>
                   {onNpm && canOpenInMagpie ? (
-                    <p className="text-xs text-muted-foreground">右侧按钮会在 magpie 里打开插件页，按 Install 完成。</p>
+                    <p className="text-xs text-ink-3">右侧按钮会在 magpie 里打开插件页，按 Install 完成。</p>
                   ) : (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-ink-3">
                       {onNpm
                         ? "手机/平板没有本机 magpie：复制命令，在装了 magpie 的终端里执行。"
                         : "这个插件没发布到 npm，magpie 的深链只认 npm 包名，只能复制命令安装。"}
@@ -240,7 +240,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
                 <section className="space-y-2">
                   <p className="text-sm font-medium">2 · 遇到问题，直接把这段发给你的 AI</p>
                   <div className="relative">
-                    <pre className="max-h-[34dvh] overflow-auto rounded-md border bg-muted/40 p-3 pr-12 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-wrap">
+                    <pre className="max-h-[34dvh] overflow-auto rounded-lg border bg-bg-2 p-3 pr-12 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-wrap">
                       {prompt}
                     </pre>
                     <Tooltip>
@@ -272,7 +272,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie, isMobile }: IntroG
                   {!ready && (
                     <motion.span
                       aria-hidden
-                      className="absolute inset-y-0 left-0 bg-primary/25"
+                      className="absolute inset-y-0 left-0 bg-ink/12"
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: reduceMotion ? 0 : Math.max(seconds, 0.1), ease: "linear" }}
