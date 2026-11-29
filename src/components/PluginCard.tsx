@@ -144,7 +144,7 @@ function PluginCardBase({
             </Tooltip>
           </div>
 
-          <CardDescription className="line-clamp-3 h-[3.9rem] text-[0.8rem] leading-relaxed">
+          <CardDescription className="line-clamp-3 h-[3.9rem] break-words text-[0.8rem] leading-relaxed">
             {plugin.summary || plugin.description || "作者还没写简介。"}
           </CardDescription>
         </CardHeader>
@@ -178,7 +178,7 @@ function PluginCardBase({
           >
             <span className="block text-[11px] text-ink-3">$ {INSTALL_PREFIX}</span>
             <span className="mt-0.5 flex items-center gap-1.5">
-              <span className="truncate text-ink-2">{target}</span>
+              <span className="min-w-0 truncate text-ink-2">{target}</span>
               <motion.span
                 key={copied ? "yes" : "no"}
                 initial={{ scale: 0.6, opacity: 0.5 }}
@@ -197,7 +197,7 @@ function PluginCardBase({
             </span>
           </button>
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-[0.7rem] text-ink-3">
+            <span className="min-w-0 truncate text-[0.7rem] text-ink-3">
               更新于 {formatDate(plugin.updatedAt)}
               {plugin.stars > 0 ? ` · ★ ${plugin.stars}` : ""}
             </span>

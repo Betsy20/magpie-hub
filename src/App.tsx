@@ -1012,7 +1012,7 @@ writeGithubToken("");
               height={72}
               className="mx-auto size-[72px] rounded-[18px] border object-cover"
             />
-            <h2 className="mx-auto mt-5 max-w-[16em] text-[clamp(1.75rem,3.6vw,2.25rem)] font-[680] leading-[1.15] tracking-[-0.02em]">
+            <h2 className="mx-auto mt-5 max-w-[16em] text-[clamp(1.5rem,7vw,2.25rem)] font-[680] leading-[1.15] tracking-[-0.02em]">
               每个插件，一条命令。
             </h2>
             <div className="mt-7 flex flex-pageWidth items-center justify-center gap-3">

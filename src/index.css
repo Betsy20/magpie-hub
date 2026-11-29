@@ -146,6 +146,7 @@
     scrollbar-color: color-mix(in srgb, var(--ink) 16%, transparent) transparent;
     /* 筛选栏展开/收起会改高度，关掉滚动锚定避免页面跟着跳 */
     overflow-anchor: none;
+    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
