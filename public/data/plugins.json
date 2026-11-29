@@ -192,6 +192,28 @@
     },
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-MuseWork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-MuseWork",
+      "displayName": "magpie-MuseWork",
+      "description": "magpie-MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "summary": "magpie-MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "version": "0.1.0",
+      "npmName": "magpie-musework",
+      "providers": [
+        "musework"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-24T00:05:25Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-MuseWork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-MuseWork"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-monkeycode",
       "host": "github.com",
@@ -215,6 +237,28 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
       "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-Floatboat",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-Floatboat",
+      "displayName": "Floatboat",
+      "description": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 模型网关接进 magpie —— 浏览器登录 / 从本机导入换 sk- key，官方 FBK1 加密鉴权，13 个模型、积分进度条、新手积分自动领取。",
+      "summary": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 网关接进 magpie —— 浏览器登录或从本机客户端导入，用会话换网关的 sk- key，再用官方 FBK1 加密鉴权转发对话。13 个模型、积分进度条、新手积分自动领取。",
+      "version": "0.1.11",
+      "npmName": "magpie-floatboat",
+      "providers": [
+        "floatboat"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-23T13:55:28Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
+      "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
     },
     {
       "provider": "github",
@@ -246,6 +290,70 @@
       "npmVersion": "0.1.36",
       "icon": "data/icons/github-MYCF711-magpie-loomy-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-loomy-auth"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-PhanthyCode",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-PhanthyCode",
+      "displayName": "PhanthyCode 云端",
+      "description": "非官方 magpie 插件：用 PhanthyCode 账号直连 code.phanthy.com 的模型目录、积分额度与设备密钥签名（第三方客户端有封号风险）",
+      "summary": "用 PhanthyCode 账号签入 code.phanthy.com：模型目录、积分额度与设备密钥签名都由插件自带，不需要安装桌面端。",
+      "version": "0.2.8",
+      "npmName": "magpie-phanthycode",
+      "providers": [
+        "phanthycode"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-22T16:05:52Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-PhanthyCode.png",
+      "install": "magpie plugin add github:baijiu666/magpie-PhanthyCode"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-Capy",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-Capy",
+      "displayName": "magpie-Capy",
+      "description": "Capy provider plugin for magpie: headless device, native SSE, image/PDF attachments, zero runtime dependencies.",
+      "summary": "把 Capy 接进 magpie 的 provider 插件。",
+      "version": "0.6.1",
+      "npmName": "magpie-capy",
+      "providers": [],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-22T15:34:31Z",
+      "npmVersion": "0.2.3",
+      "icon": "data/icons/github-baijiu666-magpie-Capy.png",
+      "install": "magpie plugin add github:baijiu666/magpie-Capy"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-FreePI",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-FreePI",
+      "displayName": "magpie-FreePI",
+      "description": "magpie-FreePI：把 free-pi（freepi.ai）的免费模型池接进 magpie：自动看广告保活、流式透传、不再需要 Python 反代。",
+      "summary": "magpie-FreePI：把 free-pi（freepi.ai）的免费模型池接进 magpie，自动看广告保活，不再需要 Python 反代。",
+      "version": "0.1.9",
+      "npmName": "magpie-freepi",
+      "providers": [
+        "freepi"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-22T15:30:44Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-FreePI.png",
+      "install": "magpie plugin add github:baijiu666/magpie-FreePI"
     },
     {
       "provider": "github",
@@ -438,6 +546,28 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-accio-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-accio-auth"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-TeleAgent",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-TeleAgent",
+      "displayName": "magpie-TeleAgent",
+      "description": "magpie-TeleAgent：把 TeleAgent（星辰超级智能体，中国电信天翼 AI）接进 magpie。",
+      "summary": "magpie-TeleAgent：把 TeleAgent（星辰超级智能体，中国电信天翼 AI）接进 magpie。",
+      "version": "0.8.0",
+      "npmName": "magpie-teleagent",
+      "providers": [
+        "teleagent"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-11-13T08:49:13Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-TeleAgent.png",
+      "install": "magpie plugin add github:baijiu666/magpie-TeleAgent"
     },
     {
       "provider": "gitee",
