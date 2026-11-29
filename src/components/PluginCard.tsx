@@ -54,7 +54,6 @@ function PluginCardBase({
   onToggleStar,
   starBusy,
   canOpenInMagpie,
-  isMobile,
   index
 }: PluginCardProps) {
   const repoUrl = plugin.repoUrl;

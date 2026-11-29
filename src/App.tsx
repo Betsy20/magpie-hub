@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -149,13 +149,10 @@ export default function App() {
   const [sources, setSources] = useState<SourceConfig[]>(defaultSources);
   const [plugins, setPlugins] = useState<Plugin[]>([]);
   const [authors, setAuthors] = useState<Author[]>([]);
-  const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [versions, setVersions] = useState<Versions | null>(null);
   const [releases, setReleases] = useState<ReleaseInfo | null>(null);
   const [magpie, setMagpie] = useState<{ owner: string; avatar: string | null } | null>(null);
-  const [liveAt, setLiveAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrolledDown, setScrolledDown] = useState(false);
   const [panelExpanded, setPanelExpanded] = useState(false);
@@ -275,7 +272,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
         : "";
 
     setPlugins((previous) => fulfilled.reduce((acc, item) => applyLive(item.owner, item.repos, acc), previous));
-    setLiveAt(new Date().toISOString());
     const done = fulfilled.length;
 
     if (!silent) {
@@ -354,7 +350,6 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       const kept = (snapshot?.plugins ?? []).filter((plugin) => allowed.has(ownerKey(plugin.provider, plugin.owner)));
       if (kept.length) {
         setPlugins(kept);
-        setSnapshotAt(snapshot?.generatedAt ?? "");
         setAuthors(snapshot?.authors ?? []);
         setMagpie(snapshot?.magpie ?? null);
       }
@@ -564,9 +559,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       )
     );
 
-    setSaving(true);
     await sync(nextSources);
-    setSaving(false);
   }
 
   function handleReset() {
@@ -1113,7 +1106,6 @@ writeGithubToken("");
           seconds={config.gateSeconds}
           sample={sample}
           canOpenInMagpie={magpieOnline && !isMobile}
-          isMobile={isMobile}
         />
       </div>
     </TooltipProvider>
