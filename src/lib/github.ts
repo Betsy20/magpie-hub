@@ -1,5 +1,3 @@
-// GitHub REST API：把卡片上的「收藏」接到仓库的真实 star。
-// 纯前端，token 只存在本机 localStorage，请求直接打到 api.github.com。
 const TOKEN_KEY = "magpiehub:github-token";
 const API = "https://api.github.com";
 
@@ -32,7 +30,6 @@ export function writeGithubToken(token: string) {
     if (value) localStorage.setItem(TOKEN_KEY, value);
     else localStorage.removeItem(TOKEN_KEY);
   } catch {
-    // 隐私模式下 localStorage 不可写，认了
   }
 }
 
@@ -92,7 +89,6 @@ export async function setStarred(
   throw new GithubError(res.status, describe(res.status));
 }
 
-// 并发上限：25 个仓库逐个 HEAD 太慢，一口气打 25 个又容易触发二级限流
 export async function mapLimit<T, R>(
   items: T[],
   limit: number,

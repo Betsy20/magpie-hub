@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** 用 motion 做缓动滚动；环境不跑动画帧时，结束后直接跳到位。 */
 function scrollToY(target: number) {
   const root = document.documentElement;
   const from = root.scrollTop || window.scrollY || 0;
@@ -23,7 +22,6 @@ function scrollToY(target: number) {
     return;
   }
 
-  // 动画期间关掉 CSS smooth，否则每帧写 scrollTop 会和浏览器自己的平滑滚动打架
   const previousBehavior = root.style.scrollBehavior;
   root.style.scrollBehavior = "auto";
 
@@ -60,7 +58,6 @@ function scrollToY(target: number) {
   }, duration * 1000 + 250);
 }
 
-/** 右下角悬浮的「回到顶部 / 到最底部」按钮，页面不够长时自动隐藏。 */
 export function ScrollButtons() {
   const [state, setState] = useState({ scrollable: true, atTop: false, atBottom: false, gateOpen: false });
 
@@ -85,7 +82,6 @@ export function ScrollButtons() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    // 个别环境（无头、部分内嵌浏览器）不派发 scroll 事件，兜一个低频轮询
     const timer = window.setInterval(update, 400);
     return () => {
       window.removeEventListener("scroll", update);
@@ -94,7 +90,6 @@ export function ScrollButtons() {
     };
   }, []);
 
-  // 公告打开时把按钮收起来，别成为键盘逃逸口
   if (state.gateOpen || !state.scrollable) return null;
 
   return (

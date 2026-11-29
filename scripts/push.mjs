@@ -1,15 +1,4 @@
 #!/usr/bin/env node
-/**
- * 用 GitHub Git Data API 推送当前分支。
- *
- * 本机（以及常见网络环境）经常能连 api.github.com 但连不上 github.com:443，
- * 这时 `git push` 会 Connection reset；这个脚本改用 API 建 blob/tree/commit/ref，
- * 并用本地 HEAD 的元数据（作者、时间、message）重建同一个 commit。
- *
- *   node scripts/push.mjs [owner/repo]
- *
- * 需要已登录的 gh（用 `gh auth token` 取 token），不改动本地仓库。
- */
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 
@@ -37,7 +26,6 @@ const api = async (path, init = {}) => {
 };
 
 const head = run(["rev-parse", "HEAD"]);
-// message 按 commit 对象里的原始字节取，多一个换行都会让 SHA 对不上
 const rawCommit = execFileSync("git", ["cat-file", "commit", "HEAD"], { encoding: "utf8" });
 const message = rawCommit.slice(rawCommit.indexOf("\n\n") + 2);
 const authorName = run(["log", "-1", "--format=%an"]);
@@ -47,7 +35,6 @@ const committerName = run(["log", "-1", "--format=%cn"]);
 const committerEmail = run(["log", "-1", "--format=%ce"]);
 const committerDate = run(["log", "-1", "--format=%cI"]);
 
-// 空仓库不允许建 blob，先塞一个占位 README 让仓库有历史（最后会被孤儿化）
 try {
   await api(`/repos/${owner}/${name}/git/ref/heads/${branch}`);
 } catch (error) {
@@ -62,7 +49,6 @@ try {
 const files = run(["ls-files", "-z"]).split("\0").filter(Boolean);
 console.log(`${repo} · ${branch} · ${files.length} 个文件 · HEAD ${head.slice(0, 7)}`);
 
-// 1. 上传 blob
 const entries = [];
 const CONCURRENCY = 6;
 for (let i = 0; i < files.length; i += CONCURRENCY) {
@@ -82,14 +68,12 @@ for (let i = 0; i < files.length; i += CONCURRENCY) {
 }
 process.stdout.write("\n");
 
-// 2. tree
 const tree = await api(`/repos/${owner}/${name}/git/trees`, {
   method: "POST",
   body: JSON.stringify({ tree: entries })
 });
 console.log(`tree ${tree.sha.slice(0, 7)}`);
 
-// 3. 远端当前 HEAD 作为父提交（本机连不上 github.com，本地仓库与远端各自独立）
 let remoteHead = null;
 try {
   remoteHead = (await api(`/repos/${owner}/${name}/git/ref/heads/${branch}`)).object.sha;
@@ -117,7 +101,6 @@ const commit = await api(`/repos/${owner}/${name}/git/commits`, {
 });
 console.log(`commit ${commit.sha.slice(0, 7)}`);
 
-// 4. ref
 try {
   await api(`/repos/${owner}/${name}/git/refs`, {
     method: "POST",

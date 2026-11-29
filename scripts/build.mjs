@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * 生成 public/data/plugins.json（快照）与 public/data/icons/*.png。
- *
- *   node scripts/build.mjs          # 读 config.json 里的 sources
- *
- * 数据源支持 GitHub 与 Gitee：作者的所有公开仓库，或单独指定的仓库。
- * 只用公开接口，不需要任何 token。
- */
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -16,7 +8,6 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const UA = "magpie-hub-build (+https://github.com/baijiu666/magpie-hub)";
 const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";;
 const OUT_DIR = path.join(ROOT, "public", "data");
-// 先写到临时目录，整轮成功后再替换，抓取失败不会毁掉已提交的图标
 const ICON_DIR = path.join(OUT_DIR, ".icons-next");
 const ICON_FINAL = path.join(OUT_DIR, "icons");
 
@@ -29,11 +20,8 @@ const sources = (config.sources ?? [{ provider: "github", owner: config.owner }]
   repo: source.repo ?? null
 }));
 
-/* ---------------- HTTP ---------------- */
-
 async function get(url, accept = "application/json") {
   const headers = { "user-agent": UA, accept };
-  // 有 token 就带上，匿名接口只有 60 次/小时
   if (GH_TOKEN && url.startsWith("https://api.github.com")) headers.authorization = `Bearer ${GH_TOKEN}`;
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${url}`);
@@ -58,8 +46,6 @@ async function text(url) {
     return null;
   }
 }
-
-/* ---------------- 仓库列表 ---------------- */
 
 async function listSource(source) {
   if (source.repo) {
@@ -97,8 +83,6 @@ function normalize(repo, provider, owner) {
     updatedAt: repo.pushed_at || repo.updated_at || ""
   };
 }
-
-/* ---------------- 图标 ---------------- */
 
 await rm(ICON_DIR, { recursive: true, force: true });
 await mkdir(ICON_DIR, { recursive: true });
@@ -147,12 +131,9 @@ async function writeIcon(plugin) {
   }
 }
 
-/* ---------------- 单个插件 ---------------- */
-
 const pickZh = (summary) =>
   summary && typeof summary === "object" ? summary.zh || summary.en || "" : "";
 
-/** README 第一段正文，作为没有中文简介时的兜底。 */
 function firstParagraph(markdown) {
   if (!markdown) return "";
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
@@ -261,8 +242,6 @@ async function detail(repo) {
   return plugin;
 }
 
-/* ---------------- 跑一遍 ---------------- */
-
 const all = [];
 const summary = [];
 const failures = [];
@@ -309,7 +288,6 @@ for (const source of sources) {
   });
 }
 
-/* 各来源作者的头像，存本地，页脚直接显示 */
 const authorDir = path.join(OUT_DIR, "authors");
 await mkdir(authorDir, { recursive: true });
 const authors = [];
@@ -348,7 +326,6 @@ for (const source of sources.filter((item) => item.owner)) {
   authors.push({ provider: source.provider, owner: source.owner, avatar });
 }
 
-/* magpie 本体作者的署名头像 */
 let magpieAuthor = { owner: "yetone", avatar: null };
 try {
   const profile = await json("https://api.github.com/users/yetone");
@@ -368,7 +345,6 @@ try {
   console.warn(`! magpie author avatar — ${error.message}`);
 }
 
-/* npm 上有没有同名包：决定要不要显示 magpie:// 深链 */
 async function npmLatest(name) {
   try {
     const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/latest`, {
@@ -386,7 +362,6 @@ await Promise.all(all.map(async (plugin) => {
   plugin.npmVersion = plugin.npmName ? await npmLatest(plugin.npmName) : null;
 }));
 
-/* 站点 logo：第一个 GitHub 作者的头像，存成本地文件，页面不依赖外链 */
 const primaryGithub = sources.find((source) => source.provider === "github" && source.owner)?.owner;
 if (primaryGithub) {
   try {
@@ -406,7 +381,6 @@ if (primaryGithub) {
 
 all.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
 
-/* 抓取不全就不落盘，避免定时任务把残缺快照提交上去 */
 if (failures.length) {
   console.error(`有 ${failures.length} 个来源抓取失败：\n  ${failures.join("\n  ")}`);
   if (process.env.MAGPIE_ALLOW_PARTIAL !== "1") {
@@ -424,7 +398,6 @@ if (previousCount && all.length < previousCount * 0.7 && process.env.MAGPIE_FORC
   process.exit(1);
 }
 
-// 整轮成功后再替换图标目录
 await rm(ICON_FINAL, { recursive: true, force: true });
 await rename(ICON_DIR, ICON_FINAL);
 
@@ -437,10 +410,6 @@ const snapshot = {
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(path.join(OUT_DIR, "plugins.json"), `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 
-/* magpie 自己的版本：首屏下载按钮指向 release 资产，版本号不能靠 config.json 手写 —— 会腐烂。
-   构建时问一次 releases 列表（3 MB，只在这里付这个代价），写进 data/versions.json 当兜底；
-   前端每次访问还会直接问一次 /releases/latest（32 KB）。
-   规则与 src/lib/releases.ts 保持一致：latest = 第一条正式版，stable = 发布满 24 小时的最近一版。 */
 const STABLE_AGE_MS = 24 * 60 * 60_000;
 
 async function magpieReleases() {

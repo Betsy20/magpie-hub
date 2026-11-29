@@ -122,7 +122,7 @@ function PluginCardBase({
                   size="icon"
                   className="size-7 shrink-0"
                   aria-pressed={starred}
-                  aria-label={starred ? "取消 star" : "star 到 GitHub"}
+                  aria-label={starred ? "取消收藏" : "收藏"}
                   disabled={starBusy}
                   onClick={() => onToggleStar(plugin)}
                 >
@@ -141,7 +141,7 @@ function PluginCardBase({
                   )}
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>{starred ? "已 star，点击取消" : "star 到 GitHub"}</TooltipContent>
+              <TooltipContent>{starred ? "已收藏，点击取消" : "收藏（连了 GitHub 会同时 star）"}</TooltipContent>
             </Tooltip>
           </div>
 

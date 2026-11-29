@@ -29,7 +29,6 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
   const [pending, setPending] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
-  // 每次打开都重新开始，别把上次输错的 token 留在框里
   useEffect(() => {
     if (open) {
       setValue("");

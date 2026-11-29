@@ -1,4 +1,3 @@
-/** GitHub 标记：lucide-react 已移除品牌图标，这里用官方 Octicon 路径 */
 export function GithubMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
