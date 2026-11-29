@@ -437,7 +437,35 @@ const snapshot = {
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(path.join(OUT_DIR, "plugins.json"), `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 
+/* magpie 自己的版本：首屏下载按钮直接指向 release 资产，版本号不能靠 config.json 手写 —— 会腐烂。
+   这里在构建时问一次 releases/latest，写进 data/versions.json；抓不到就留空，前端回退 config.json。 */
+async function magpieLatestVersion() {
+  try {
+    const res = await fetch("https://api.github.com/repos/yetone/magpie-releases/releases/latest", {
+      headers: { accept: "application/vnd.github+json", ...(GH_TOKEN ? { authorization: `Bearer ${GH_TOKEN}` } : {}) },
+      signal: AbortSignal.timeout(10_000)
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const tag = typeof data?.tag_name === "string" ? data.tag_name.trim() : "";
+    return tag.replace(/^v/i, "") || null;
+  } catch {
+    return null;
+  }
+}
+
+const latestVersion = await magpieLatestVersion();
+if (!latestVersion) console.warn("! 没读到 magpie 最新版本，前端会用 config.json 里的兜底值");
+const versions = {
+  ...(latestVersion ? { latest: latestVersion } : {}),
+  ...(typeof config.magpieStableVersion === "string" && config.magpieStableVersion
+    ? { stable: config.magpieStableVersion }
+    : {}),
+  fetchedAt: new Date().toISOString()
+};
+await writeFile(path.join(OUT_DIR, "versions.json"), `${JSON.stringify(versions, null, 2)}\n`, "utf8");
+
 console.log(
   `${summary.map((item) => `${item.provider}:${item.owner} ${item.pluginCount}/${item.repoCount}`).join(" · ")}` +
-    ` → ${all.length} 个插件`
+    ` → ${all.length} 个插件 · magpie ${latestVersion ?? "(未知)"}`
 );
