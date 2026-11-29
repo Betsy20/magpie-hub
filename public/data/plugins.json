@@ -14,6 +14,11 @@
       "provider": "github",
       "owner": "3294798852",
       "avatar": "data/authors/github-3294798852.png"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "avatar": "data/authors/github-baijiu666.png"
     }
   ],
   "magpie": {
@@ -21,6 +26,33 @@
     "avatar": "data/authors/yetone.png"
   },
   "plugins": [
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-AgentOne",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-AgentOne",
+      "displayName": "AgentOne",
+      "description": "magpie provider for AgentOne (agent-one.dev): sign in through the browser with the account's device code, or import the token of an AgentOne desktop already signed in on this machine (Windows credential store / macOS Keychain / Linux Secret Service), then run agent-one-auto over the OpenAI-compatible gateway.",
+      "summary": "magpie-AgentOne：把 AgentOne（agent-one.dev）账号接进 magpie。浏览器设备码登录，或直接导入本机已登录的 AgentOne 客户端（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service）；一个模型 agent-one-auto，由服务端自动路由。",
+      "version": "0.1.1",
+      "npmName": "magpie-agentone",
+      "providers": [
+        "agentone"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [
+        "agentone",
+        "magpie",
+        "magpie-plugin",
+        "opencode-provider"
+      ],
+      "updatedAt": "2026-11-29T06:47:10Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-AgentOne.png",
+      "install": "magpie plugin add github:baijiu666/magpie-AgentOne"
+    },
     {
       "provider": "github",
       "owner": "MYCF711",

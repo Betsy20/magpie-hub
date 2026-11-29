@@ -12,11 +12,16 @@
     {
       "provider": "github",
       "owner": "3294798852"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666"
     }
   ],
   "include": [],
   "exclude": [
     "magpie",
+    "magpie-hub",
     "magpie-registry",
     "magpie-plugin-scaffold",
     "doubao-work-gateway"
