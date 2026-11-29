@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
@@ -61,9 +60,6 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
       <DialogContent className="max-w-[440px] rounded-[16px] border-border bg-card p-5 shadow-card sm:p-6">
         <DialogHeader className="space-y-1.5">
           <DialogTitle className="text-[17px] font-semibold tracking-[-0.01em]">连接 GitHub</DialogTitle>
-          <DialogDescription className="text-[13.5px] leading-relaxed text-ink-3">
-            卡片上的星标会直接 star 到对应仓库，和你在 GitHub 上点 star 是同一件事。
-          </DialogDescription>
         </DialogHeader>
 
         {viewer ? (
@@ -110,13 +106,7 @@ export function GithubDialog({ open, onOpenChange, viewer, error, onConnect, onD
               </a>
             </Button>
             <p className="text-[12.5px] leading-relaxed text-ink-3">
-              classic token 勾选{" "}
-              <code className="rounded bg-code px-1 py-0.5 font-mono text-[11.5px] text-ink-2">public_repo</code>{" "}
-              就够，fine-grained token 只要允许 star 公开仓库也行。粘一次就存在这台机器的浏览器里，之后不用再输。
-            </p>
-            <p className="text-[11.5px] leading-relaxed text-ink-3 opacity-80">
-              为什么不能像别的网站那样点一下授权：GitHub 换 token 的接口没有给浏览器 CORS 头，
-              纯静态页面没法直接换到 token，只能借一次粘贴。
+              classic token 勾 public_repo 就够；粘一次就记住，只存在这台机器的浏览器里。
             </p>
             {shown && (
               <p className="rounded-[10px] border border-[#c0392b]/30 bg-[#c0392b]/5 px-3 py-2 text-[12.5px] text-[#c0392b] dark:border-[#f08b7d]/30 dark:bg-[#f08b7d]/10 dark:text-[#f08b7d]">

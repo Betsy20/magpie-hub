@@ -885,12 +885,8 @@ writeGithubToken("");
                 {liveAt ? ` · 已同步 ${formatDate(liveAt)}` : ""}
               </span>
             </div>
-            <p className="mt-4 mb-7 max-w-[36em] text-[16px] text-ink-2 sm:text-[17px]">
-              卡片里的命令直接贴进终端；发布到 npm 的插件，还可以在 magpie 面板里点一下安装。
-            </p>
-
             <div
-              className="sticky top-[60px] z-30 -mx-4 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
+              className="sticky top-[60px] z-30 -mx-4 mt-5 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
               data-collapsed={collapsed}
               data-scrolled={scrolledDown}
             >
@@ -1063,9 +1059,6 @@ writeGithubToken("");
             <h2 className="mx-auto mt-5 max-w-[16em] text-[clamp(1.75rem,3.6vw,2.25rem)] font-[680] leading-[1.15] tracking-[-0.02em]">
               每个插件，一条命令。
             </h2>
-            <p className="mx-auto mt-3 max-w-[26em] text-[15px] text-ink-2 sm:text-[16px]">
-              免费、开源、纯静态。搜索、收藏和来源都只记在你自己的浏览器里。
-            </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Button
                 size="lg"
@@ -1088,25 +1081,16 @@ writeGithubToken("");
 
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               {[
-                { label: "数据快照", value: snapshotAt ? formatDate(snapshotAt) : plugins.length ? "已加载" : "未生成", note: "npm run data" },
-                {
-                  label: "本机 magpie",
-                  value: magpieOnline ? "已连接" : "未检测到",
-                  note: isMobile ? "手机端不探测" : "127.0.0.1:3425"
-                },
-                {
-                  label: "GitHub 收藏",
-                  value: ghViewer ? `@${ghViewer.login}` : "未连接",
-                  note: ghViewer ? `${ghStars.size} 个已 star` : "点右上角连接 GitHub"
-                }
+                { label: "数据快照", value: plugins.length ? "已加载" : "未生成" },
+                { label: "本机 magpie", value: magpieOnline ? "已连接" : isMobile ? "不探测" : "未检测到" },
+                { label: "GitHub 收藏", value: ghViewer ? `@${ghViewer.login}` : "未连接" }
               ].map((cell) => (
                 <div
                   key={cell.label}
-                  className="grid flex-[0_1_260px] grid-cols-2 items-baseline gap-x-4 gap-y-1 rounded-[12px] border bg-card px-4 py-3.5 text-left text-[13.5px]"
+                  className="flex flex-[0_1_240px] items-baseline justify-between gap-4 rounded-[12px] border bg-card px-4 py-3 text-left"
                 >
                   <b className="text-[14px] font-semibold text-ink">{cell.label}</b>
-                  <span className="justify-self-end text-[12.5px] text-ink-3">{cell.note}</span>
-                  <span className="col-span-2 font-mono text-[12.5px] text-ink-2">{cell.value}</span>
+                  <span className="text-[13px] text-ink-3">{cell.value}</span>
                 </div>
               ))}
             </div>
@@ -1127,7 +1111,6 @@ writeGithubToken("");
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               {authorGroups.map((group) => (
                 <div key={group.provider} className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-[0.08em] text-ink-3/70">{group.provider}</span>
                   <div className="flex items-center gap-2">
                     {group.items.map((item) => (
                       <a
