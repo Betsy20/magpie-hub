@@ -77,7 +77,7 @@
         "magpie-plugin"
       ],
       "updatedAt": "2026-12-05T22:17:05Z",
-      "npmVersion": "0.2.47",
+      "npmVersion": "0.2.50",
       "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
       "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
     },
@@ -116,10 +116,10 @@
       "npmName": "magpie-yuankongai",
       "providers": [],
       "paused": false,
-      "stars": 14,
+      "stars": 15,
       "topics": [],
       "updatedAt": "2026-12-05T17:02:24Z",
-      "npmVersion": "0.2.7",
+      "npmVersion": "0.2.8",
       "icon": null,
       "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
     },
@@ -138,7 +138,7 @@
         "dumate"
       ],
       "paused": false,
-      "stars": 7,
+      "stars": 8,
       "topics": [
         "baidu",
         "dumate",
@@ -226,7 +226,7 @@
         "opencode-plugin"
       ],
       "updatedAt": "2026-12-05T07:41:51Z",
-      "npmVersion": "0.3.8",
+      "npmVersion": "0.3.9",
       "icon": "data/icons/github-MYCF711-magpie-officeace.png",
       "install": "magpie plugin add github:MYCF711/magpie-officeace"
     },
@@ -667,7 +667,7 @@
         "qwenwork-intl"
       ],
       "paused": false,
-      "stars": 1,
+      "stars": 2,
       "topics": [],
       "updatedAt": "2026-11-21T15:48:37Z",
       "npmVersion": "0.5.1",
