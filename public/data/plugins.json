@@ -41,7 +41,7 @@
         "mcloud"
       ],
       "paused": false,
-      "stars": 3,
+      "stars": 4,
       "topics": [
         "magpie-plugin"
       ],
@@ -621,7 +621,7 @@
         "qwenapp"
       ],
       "paused": false,
-      "stars": 8,
+      "stars": 9,
       "topics": [],
       "updatedAt": "2026-11-29T08:17:09Z",
       "npmVersion": null,
@@ -767,7 +767,7 @@
         "marvis"
       ],
       "paused": true,
-      "stars": 41,
+      "stars": 42,
       "topics": [
         "deepseek",
         "magpie-plugin",
