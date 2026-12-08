@@ -41,7 +41,7 @@
         "dumate"
       ],
       "paused": false,
-      "stars": 10,
+      "stars": 11,
       "topics": [
         "baidu",
         "dumate",
@@ -325,7 +325,7 @@
       "npmName": "magpie-yuankongai",
       "providers": [],
       "paused": false,
-      "stars": 18,
+      "stars": 20,
       "topics": [],
       "updatedAt": "2026-12-06T08:47:46Z",
       "npmVersion": "0.2.8",
@@ -597,7 +597,7 @@
       "npmName": "magpie-capy",
       "providers": [],
       "paused": false,
-      "stars": 2,
+      "stars": 3,
       "topics": [],
       "updatedAt": "2026-11-30T18:27:31Z",
       "npmVersion": "0.2.3",
