@@ -325,7 +325,7 @@
       "npmName": "magpie-yuankongai",
       "providers": [],
       "paused": false,
-      "stars": 20,
+      "stars": 21,
       "topics": [],
       "updatedAt": "2026-12-06T08:47:46Z",
       "npmVersion": "0.2.8",
@@ -500,7 +500,7 @@
         "loomy"
       ],
       "paused": false,
-      "stars": 10,
+      "stars": 11,
       "topics": [
         "iflytek",
         "loomy",
@@ -661,7 +661,7 @@
       "npmName": "magpie-doubao-work",
       "providers": [],
       "paused": false,
-      "stars": 5,
+      "stars": 6,
       "topics": [
         "browser-login",
         "chat-completions",
