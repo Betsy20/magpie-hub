@@ -28,6 +28,64 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-dumate-plus",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
+      "displayName": "百度搭子 DuMate",
+      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
+      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
+      "version": "0.1.37",
+      "npmName": "magpie-dumate-plus",
+      "providers": [
+        "dumate"
+      ],
+      "paused": false,
+      "stars": 11,
+      "topics": [
+        "baidu",
+        "dumate",
+        "magpie-plugin",
+        "opencode",
+        "plugin",
+        "provider"
+      ],
+      "updatedAt": "2026-12-10T20:44:14Z",
+      "npmVersion": "0.1.37",
+      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
+      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-croli",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-croli",
+      "displayName": "Croli 免费模型 Croli Free Models",
+      "description": "Expose the verified Croli gateway models through magpie with native API-key passthrough, device signing for Croli free models, browser OAuth login, and no official-client prompt injection.",
+      "summary": "magpie 里的 Croli 供应商：支持免费模型的设备签名、登录自动续期，另有积分、每日签到与邀请链接。本机登录过 Croli 客户端后，模型可直接调用。",
+      "version": "0.1.18",
+      "npmName": "magpie-croli",
+      "providers": [
+        "croli"
+      ],
+      "paused": false,
+      "stars": 14,
+      "topics": [
+        "claude",
+        "croli",
+        "deepseek",
+        "magpie",
+        "magpie-plugin",
+        "opencode"
+      ],
+      "updatedAt": "2026-12-10T20:28:19Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-croli.png",
+      "install": "magpie plugin add github:MYCF711/magpie-croli"
+    },
+    {
+      "provider": "github",
       "owner": "baijiu666",
       "repo": "magpie-yuankongai",
       "host": "github.com",
@@ -142,35 +200,6 @@
       "install": "magpie plugin add github:baijiu666/magpie-musicbuddy"
     },
     {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-dumate-plus",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
-      "displayName": "百度搭子 DuMate",
-      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
-      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.37",
-      "npmName": "magpie-dumate-plus",
-      "providers": [
-        "dumate"
-      ],
-      "paused": false,
-      "stars": 11,
-      "topics": [
-        "baidu",
-        "dumate",
-        "magpie-plugin",
-        "opencode",
-        "plugin",
-        "provider"
-      ],
-      "updatedAt": "2026-12-07T09:21:29Z",
-      "npmVersion": "0.1.37",
-      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
-      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
-    },
-    {
       "provider": "gitee",
       "owner": "Ghandi",
       "repo": "workbuddy-pro",
@@ -205,7 +234,7 @@
         "mcloud"
       ],
       "paused": false,
-      "stars": 6,
+      "stars": 7,
       "topics": [
         "magpie-plugin"
       ],
@@ -379,35 +408,6 @@
     {
       "provider": "github",
       "owner": "MYCF711",
-      "repo": "magpie-croli",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-croli",
-      "displayName": "Croli 免费模型 Croli Free Models",
-      "description": "Expose the verified Croli gateway models through magpie with native API-key passthrough, device signing for Croli free models, browser OAuth login, and no official-client prompt injection.",
-      "summary": "magpie 里的 Croli 供应商：支持免费模型的设备签名、登录自动续期，另有积分、每日签到与邀请链接。本机登录过 Croli 客户端后，模型可直接调用。",
-      "version": "0.1.18",
-      "npmName": "magpie-croli",
-      "providers": [
-        "croli"
-      ],
-      "paused": false,
-      "stars": 13,
-      "topics": [
-        "claude",
-        "croli",
-        "deepseek",
-        "magpie",
-        "magpie-plugin",
-        "opencode"
-      ],
-      "updatedAt": "2026-12-05T22:25:47Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-croli.png",
-      "install": "magpie plugin add github:MYCF711/magpie-croli"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
       "repo": "magpie-monkeycode",
       "host": "github.com",
       "repoUrl": "https://github.com/MYCF711/magpie-monkeycode",
@@ -422,7 +422,7 @@
         "baizhi"
       ],
       "paused": false,
-      "stars": 10,
+      "stars": 11,
       "topics": [
         "magpie-plugin"
       ],
@@ -728,7 +728,7 @@
       "stars": 2,
       "topics": [],
       "updatedAt": "2026-11-21T15:48:37Z",
-      "npmVersion": "0.5.1",
+      "npmVersion": "0.6.2",
       "icon": "data/icons/github-MYCF711-magpie-qwenwork-affiliate.png",
       "install": "magpie plugin add github:MYCF711/magpie-qwenwork-affiliate"
     },
