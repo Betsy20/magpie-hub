@@ -28,6 +28,145 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-kbot",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-kbot",
+      "displayName": "夸克 Kbot",
+      "description": "Magpie provider for Quark Kbot over pure HTTP: QR sign-in, local Quark profile import, signed harness chat, live model catalog and credit usage.",
+      "summary": "把夸克 Kbot 接入 magpie。运行期纯 HTTP，不启动常驻浏览器。",
+      "version": "0.3.6",
+      "npmName": "magpie-kbot",
+      "providers": [],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-12T15:15:46Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-kbot.png",
+      "install": "magpie plugin add github:baijiu666/magpie-kbot"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-workrally",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-workrally",
+      "displayName": "WorkRally",
+      "description": "Magpie provider for WorkRally over pure HTTP: browser sign-in, cookie import, chat, tasks and credit usage.",
+      "summary": "把 WorkRally 接入 magpie。运行期纯 HTTP，不启动常驻浏览器。",
+      "version": "0.1.13",
+      "npmName": "magpie-workrally",
+      "providers": [],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-12T15:14:48Z",
+      "npmVersion": "0.1.14",
+      "icon": "data/icons/github-baijiu666-magpie-workrally.png",
+      "install": "magpie plugin add github:baijiu666/magpie-workrally"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-MuseWork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-MuseWork",
+      "displayName": "MuseWork",
+      "description": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "summary": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "version": "0.1.8",
+      "npmName": "@baijiu666/magpie-musework",
+      "providers": [
+        "musework"
+      ],
+      "paused": false,
+      "stars": 1,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-12T09:32:38Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-MuseWork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-MuseWork"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-mCloud",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
+      "displayName": "移动云盘灵犀",
+      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
+      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
+      "version": "0.1.22",
+      "npmName": "@baijiu666/magpie-mcloud",
+      "providers": [
+        "mcloud"
+      ],
+      "paused": false,
+      "stars": 8,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-12T09:30:10Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
+      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-Floatboat",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-Floatboat",
+      "displayName": "Floatboat",
+      "description": "magpie-Floatboat 把 Floatboat 桌面端背后的 New API 模型网关接进 magpie。支持浏览器登录与从本机客户端导入，聊天走官方 FBK1 加密鉴权。模型目录来自桌面端 0.7.2 的官方目录，运行时尝试从上游刷新。",
+      "summary": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 网关接进 magpie。浏览器登录或从本机客户端导入，用会话换网关的 sk- key，再用官方 FBK1 加密鉴权转发对话。模型目录取桌面端 0.7.2 官方表，并尝试从上游刷新；积分用文字窗口显示。",
+      "version": "0.1.16",
+      "npmName": "@baijiu666/magpie-floatboat",
+      "providers": [
+        "floatboat"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-12T09:13:43Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
+      "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-xiaoyiwork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
+      "displayName": "小艺Work",
+      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
+      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
+      "version": "0.3.5",
+      "npmName": "@baijiu666/magpie-xiaoyiwork",
+      "providers": [
+        "xiaoyiwork"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [
+        "magpie",
+        "magpie-plugin",
+        "provider",
+        "xiaoyiwork"
+      ],
+      "updatedAt": "2026-12-12T09:12:42Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-monkeycode",
       "host": "github.com",
@@ -51,77 +190,6 @@
       "npmVersion": "0.2.50",
       "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
       "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-workrally",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-workrally",
-      "displayName": "WorkRally",
-      "description": "Magpie provider for WorkRally over pure HTTP: browser sign-in, cookie import, chat, tasks and credit usage.",
-      "summary": "把 WorkRally 接入 magpie。运行期纯 HTTP，不启动常驻浏览器。",
-      "version": "0.1.8",
-      "npmName": "magpie-workrally",
-      "providers": [],
-      "paused": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-11T13:01:56Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-workrally.png",
-      "install": "magpie plugin add github:baijiu666/magpie-workrally"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-xiaoyiwork",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
-      "displayName": "小艺Work",
-      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
-      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
-      "version": "0.3.4",
-      "npmName": "@baijiu666/magpie-xiaoyiwork",
-      "providers": [
-        "xiaoyiwork"
-      ],
-      "paused": false,
-      "stars": 0,
-      "topics": [
-        "magpie",
-        "magpie-plugin",
-        "provider",
-        "xiaoyiwork"
-      ],
-      "updatedAt": "2026-12-11T07:44:31Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
-      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-Floatboat",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-Floatboat",
-      "displayName": "Floatboat",
-      "description": "magpie-Floatboat 把 Floatboat 桌面端背后的 New API 模型网关接进 magpie。支持浏览器登录与从本机客户端导入，聊天走官方 FBK1 加密鉴权。模型目录来自桌面端 0.7.2 的官方目录，运行时尝试从上游刷新。",
-      "summary": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 网关接进 magpie。浏览器登录或从本机客户端导入，用会话换网关的 sk- key，再用官方 FBK1 加密鉴权转发对话。模型目录取桌面端 0.7.2 官方表，并尝试从上游刷新；积分用文字窗口显示。",
-      "version": "0.1.15",
-      "npmName": "@baijiu666/magpie-floatboat",
-      "providers": [
-        "floatboat"
-      ],
-      "paused": false,
-      "stars": 0,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-11T07:18:03Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
-      "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
     },
     {
       "provider": "github",
@@ -204,30 +272,6 @@
     {
       "provider": "github",
       "owner": "baijiu666",
-      "repo": "magpie-MuseWork",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-MuseWork",
-      "displayName": "MuseWork",
-      "description": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
-      "summary": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
-      "version": "0.1.6",
-      "npmName": "@baijiu666/magpie-musework",
-      "providers": [
-        "musework"
-      ],
-      "paused": false,
-      "stars": 1,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-09T10:06:39Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-MuseWork.png",
-      "install": "magpie plugin add github:baijiu666/magpie-MuseWork"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
       "repo": "magpie-musicbuddy",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-musicbuddy",
@@ -264,30 +308,6 @@
       "npmVersion": "1.5.0",
       "icon": "data/icons/gitee-Ghandi-workbuddy-pro.png",
       "install": "magpie plugin add git+https://gitee.com/Ghandi/workbuddy-pro"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-mCloud",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
-      "displayName": "移动云盘灵犀",
-      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
-      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
-      "version": "0.1.19",
-      "npmName": "@baijiu666/magpie-mcloud",
-      "providers": [
-        "mcloud"
-      ],
-      "paused": false,
-      "stars": 8,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-06T14:04:43Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
-      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
     },
     {
       "provider": "github",
@@ -410,26 +430,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-ShadowBot.png",
       "install": "magpie plugin add github:baijiu666/magpie-ShadowBot"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-kbot",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-kbot",
-      "displayName": "夸克 Kbot",
-      "description": "Magpie provider for Quark Kbot over pure HTTP: QR sign-in, local Quark profile import, signed harness chat, model catalog and credit usage.",
-      "summary": "把 kbot 网页服务接入 magpie。运行期纯 HTTP，不启动浏览器。",
-      "version": "0.2.0",
-      "npmName": "magpie-kbot",
-      "providers": [],
-      "paused": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-06T11:51:24Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-kbot.png",
-      "install": "magpie plugin add github:baijiu666/magpie-kbot"
     },
     {
       "provider": "github",
