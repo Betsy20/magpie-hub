@@ -29,6 +29,26 @@
     {
       "provider": "github",
       "owner": "baijiu666",
+      "repo": "magpie-tdocs",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-tdocs",
+      "displayName": "腾讯文档",
+      "description": "Magpie provider for Tencent Docs AI: browser login on docs.qq.com, agentgateway AG-UI event stream relayed as OpenAI chat completions, AI credit quota windows and VIP plan.",
+      "summary": "Magpie 的腾讯文档 AI provider。登录用受控 Chrome 窗口，聊天走 docs.qq.com 的 agentgateway 纯 HTTP SSE，不跑后台浏览器。",
+      "version": "0.1.8",
+      "npmName": "magpie-tdocs",
+      "providers": [],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-13T17:04:48Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-tdocs.png",
+      "install": "magpie plugin add github:baijiu666/magpie-tdocs"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
       "repo": "magpie-kbot",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-kbot",
@@ -324,7 +344,7 @@
         "phanthycode"
       ],
       "paused": false,
-      "stars": 1,
+      "stars": 9,
       "topics": [
         "magpie-plugin"
       ],
