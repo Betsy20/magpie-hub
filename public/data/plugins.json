@@ -27,6 +27,26 @@
   },
   "plugins": [
     {
+      "provider": "gitee",
+      "owner": "Ghandi",
+      "repo": "workbuddy-pro",
+      "host": "gitee.com",
+      "repoUrl": "https://gitee.com/Ghandi/workbuddy-pro",
+      "displayName": "WorkBuddy Pro",
+      "description": "WorkBuddy Pro: both WorkBuddy builds as Magpie providers, plus the growth center — accounts from Magpie or a one-click JSON import (synced into the provider store), health probing, a live model catalogue with per-model probes, daily check-in, growth tasks, streak, travel, board and schedules, all in one plugin page",
+      "summary": "一个插件顶两个：把 WorkBuddy 的两个版本（国内版 workbuddy、国际版 workbuddy-ai）作为 provider 接进 Magpie，同时把成长中心的自动化（每日签到、成长任务、连登链、猫猫旅行、看板、定时）收进同一个包。",
+      "version": "1.7.0",
+      "npmName": "workbuddy-pro",
+      "providers": [],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-15T18:20:05+08:00",
+      "npmVersion": "1.5.0",
+      "icon": "data/icons/gitee-Ghandi-workbuddy-pro.png",
+      "install": "magpie plugin add git+https://gitee.com/Ghandi/workbuddy-pro"
+    },
+    {
       "provider": "github",
       "owner": "baijiu666",
       "repo": "magpie-nuwax",
@@ -39,7 +59,7 @@
       "npmName": "magpie-nuwax",
       "providers": [],
       "paused": false,
-      "stars": 0,
+      "stars": 1,
       "topics": [
         "magpie",
         "magpie-plugin",
@@ -126,7 +146,7 @@
         "musework"
       ],
       "paused": false,
-      "stars": 1,
+      "stars": 2,
       "topics": [
         "magpie-plugin"
       ],
@@ -150,7 +170,7 @@
         "mcloud"
       ],
       "paused": false,
-      "stars": 8,
+      "stars": 9,
       "topics": [
         "magpie-plugin"
       ],
@@ -251,7 +271,7 @@
         "dumate"
       ],
       "paused": false,
-      "stars": 11,
+      "stars": 12,
       "topics": [
         "baidu",
         "dumate",
@@ -333,26 +353,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-musicbuddy.png",
       "install": "magpie plugin add github:baijiu666/magpie-musicbuddy"
-    },
-    {
-      "provider": "gitee",
-      "owner": "Ghandi",
-      "repo": "workbuddy-pro",
-      "host": "gitee.com",
-      "repoUrl": "https://gitee.com/Ghandi/workbuddy-pro",
-      "displayName": "WorkBuddy Pro",
-      "description": "WorkBuddy Pro: both WorkBuddy builds as Magpie providers, plus the growth center — accounts from Magpie or a one-click JSON import (synced into the provider store), health probing, daily check-in, growth tasks, streak, travel, board and schedules, all in one plugin page",
-      "summary": "一个插件顶两个：把 WorkBuddy 的两个版本（国内版 workbuddy、国际版 workbuddy-ai）作为 provider 接进 Magpie，同时把成长中心的自动化（每日签到、成长任务、连登链、猫猫旅行、看板、定时）收进同一个包。",
-      "version": "1.6.0",
-      "npmName": "workbuddy-pro",
-      "providers": [],
-      "paused": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-07T13:17:51+08:00",
-      "npmVersion": "1.5.0",
-      "icon": "data/icons/gitee-Ghandi-workbuddy-pro.png",
-      "install": "magpie plugin add git+https://gitee.com/Ghandi/workbuddy-pro"
     },
     {
       "provider": "github",
