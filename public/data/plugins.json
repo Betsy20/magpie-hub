@@ -27,6 +27,26 @@
   },
   "plugins": [
     {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-bohr",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-bohr",
+      "displayName": "玻尔·科学空间",
+      "description": "Magpie provider for 玻尔·科学空间 (Bohrium) model gateway: browser sign-in, local cookie import, auto-created API key, chat and photon usage.",
+      "summary": "把玻尔·科学空间（Bohrium）模型网关接进 magpie。",
+      "version": "0.3.6",
+      "npmName": "magpie-bohr",
+      "providers": [],
+      "paused": false,
+      "stars": 12,
+      "topics": [],
+      "updatedAt": "2026-12-15T17:08:30Z",
+      "npmVersion": "0.2.2",
+      "icon": "data/icons/github-baijiu666-magpie-bohr.png",
+      "install": "magpie plugin add github:baijiu666/magpie-bohr"
+    },
+    {
       "provider": "gitee",
       "owner": "Ghandi",
       "repo": "workbuddy-pro",
@@ -35,13 +55,13 @@
       "displayName": "WorkBuddy Pro",
       "description": "WorkBuddy Pro: both WorkBuddy builds as Magpie providers, plus the growth center — accounts from Magpie or a one-click JSON import (synced into the provider store), health probing, a live model catalogue with per-model probes, daily check-in, growth tasks, streak, travel, board and schedules, all in one plugin page",
       "summary": "一个插件顶两个：把 WorkBuddy 的两个版本（国内版 workbuddy、国际版 workbuddy-ai）作为 provider 接进 Magpie，同时把成长中心的自动化（每日签到、成长任务、连登链、猫猫旅行、看板、定时）收进同一个包。",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "npmName": "workbuddy-pro",
       "providers": [],
       "paused": false,
       "stars": 0,
       "topics": [],
-      "updatedAt": "2026-12-15T18:20:05+08:00",
+      "updatedAt": "2026-12-15T22:58:58+08:00",
       "npmVersion": "1.5.0",
       "icon": "data/icons/gitee-Ghandi-workbuddy-pro.png",
       "install": "magpie plugin add git+https://gitee.com/Ghandi/workbuddy-pro"
@@ -872,7 +892,7 @@
         "marvis"
       ],
       "paused": true,
-      "stars": 42,
+      "stars": 43,
       "topics": [
         "deepseek",
         "magpie-plugin",
